@@ -1435,7 +1435,22 @@ const KAT_LABELS = {
   bokse: 'Bokse',
   korse: 'Korse',
   tuta: 'Tuta',
+  dimer: 'Dimër',
+  vere: 'Verë',
 };
+
+/* For Stinore: look for seasonal tag (dimer/vere) anywhere in kat array */
+const STINORE_SEASONS = new Set(['dimer', 'vere']);
+function getStinoreKat(art) {
+  const k = art.kat;
+  if (!k) return null;
+  const arr = Array.isArray(k) ? k : [k];
+  for (const v of arr) {
+    const nv = normKat(v);
+    if (STINORE_SEASONS.has(nv)) return nv;
+  }
+  return null;
+}
 
 function normSub(s) { return (s||'').toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').trim(); }
 function normKat(k) { return (k||'').toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').trim(); }
@@ -1455,30 +1470,42 @@ function getArtKat(art) {
 }
 
 /* ── Category page generator ─────────────────────────────────── */
+function getAllSubs(art) {
+  const s = art.sub;
+  if (!s) return [];
+  const arr = Array.isArray(s) ? s : [s];
+  return arr.map(normSub).filter(v => v && SUB_URL[v]);
+}
+
 function generateCategoryPages(artEntries) {
   const catUrls = [];
 
-  // Group: sub → kat → entries
+  // Group: sub → kat → entries (use ALL subs, not just first)
+  // For stinore: use seasonal kat (dimer/vere); for others: use first kat
   const bySubKat = {};
   for (const entry of artEntries) {
-    const sub = getArtSub(entry.art);
-    const kat = getArtKat(entry.art);
-    if (!sub || !SUB_URL[sub]) continue;
-    const subKey = SUB_URL[sub];
-    if (!bySubKat[subKey]) bySubKat[subKey] = {};
-    const katKey = kat ? slugify(kat) : '__none__';
-    if (!bySubKat[subKey][katKey]) bySubKat[subKey][katKey] = { kat, entries: [] };
-    bySubKat[subKey][katKey].entries.push(entry);
+    const subs = getAllSubs(entry.art);
+    for (const sub of subs) {
+      const subKey = SUB_URL[sub];
+      const kat = subKey === 'stinore' ? getStinoreKat(entry.art) : getArtKat(entry.art);
+      if (!bySubKat[subKey]) bySubKat[subKey] = {};
+      const katKey = kat ? slugify(kat) : '__none__';
+      if (!bySubKat[subKey][katKey]) bySubKat[subKey][katKey] = { kat, entries: [] };
+      if (!bySubKat[subKey][katKey].entries.find(e => e.slug === entry.slug))
+        bySubKat[subKey][katKey].entries.push(entry);
+    }
   }
 
-  // Also group: sub → all entries
+  // Also group: sub → all entries (use ALL subs)
   const bySub = {};
   for (const entry of artEntries) {
-    const sub = getArtSub(entry.art);
-    if (!sub || !SUB_URL[sub]) continue;
-    const subKey = SUB_URL[sub];
-    if (!bySub[subKey]) bySub[subKey] = [];
-    bySub[subKey].push(entry);
+    const subs = getAllSubs(entry.art);
+    for (const sub of subs) {
+      const subKey = SUB_URL[sub];
+      if (!bySub[subKey]) bySub[subKey] = [];
+      if (!bySub[subKey].find(e => e.slug === entry.slug))
+        bySub[subKey].push(entry);
+    }
   }
 
   // Generate top-level sub pages: /artikujt/meshkuj/, /artikujt/femra/, /artikujt/femije/
