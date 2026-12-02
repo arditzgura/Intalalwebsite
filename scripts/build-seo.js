@@ -1339,8 +1339,8 @@ function catalogCss() {
 
 /* ── Catalog page template ───────────────────────────────────── */
 function catalogPageHtml(opts) {
-  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sublinks2, sections, ldJson } = opts;
-  const nf = catalogNavFooter();
+  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sublinks2, sections, ldJson, navActive } = opts;
+  const nf = catalogNavFooter(navActive || 'artikujt');
 
   const sublinksHtml = (sublinks && sublinks.length)
     ? `<div class="cat-sublinks">${sublinks.map(sl =>
@@ -1758,67 +1758,127 @@ function generateArtikujtPage(artEntries) {
 }
 
 /* ── Pelhura catalog page ────────────────────────────────────── */
+const PEL_KAT_LABELS = {
+  'ribana': 'Penye Ribana',
+  'suprem': 'Suprem Print',
+  'penye-ribana': 'Penye Ribana',
+  'suprem-print': 'Suprem Print',
+  'penye ribana': 'Penye Ribana',
+  'suprem print': 'Suprem Print',
+};
+function normPelKat(raw) {
+  if (!raw) return null;
+  return raw.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+function pelKatSlug(norm) {
+  return norm.replace(/\s+/g, '-');
+}
+function pelKatLabel(norm) {
+  return PEL_KAT_LABELS[norm] || PEL_KAT_LABELS[pelKatSlug(norm)] ||
+    norm.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+function pelCardItem({ fab, slug }) {
+  return {
+    href: `/pelhura/${slug}/`,
+    name: fab.name || '',
+    code: fab.code || '',
+    img: clImg(photoUrl((fab.photos || [])[0]), 400),
+    alt: fab.name || '',
+  };
+}
+
 function generatePelhuraPage(pelEntries) {
+  // Group by kat
+  const byKat = new Map(); // normKat → [{fab,slug}]
+  const katOrder = [];
+  for (const entry of pelEntries) {
+    const raw = entry.fab.kat ? (Array.isArray(entry.fab.kat) ? entry.fab.kat[0] : entry.fab.kat) : null;
+    const norm = normPelKat(raw);
+    const key = norm || '__none__';
+    if (!byKat.has(key)) { byKat.set(key, []); if (norm) katOrder.push(norm); }
+    byKat.get(key).push(entry);
+  }
+
+  const catUrls = [];
   const canon = `${BASE_URL}/pelhura/`;
   const title = 'Pelhura — Materialet e prodhimit | Intal Albania';
   const desc = 'Pelhurat e Intal Albania: ribana 30/1 dhe suprem print. Material pambuku natyral për prodhim të brendshmeve cilësore. Shitje me shumicë.';
-  const h1 = 'Pelhurat e prodhimit';
-  const intro = 'Materialet tona — ribana pambuku 30/1 dhe suprem print — janë baza e çdo artikulli Intal. Disponibël me shumicë për qepësi dhe prodhues.';
-  const nf = catalogNavFooter('pelhura');
+  const h1 = 'Koleksioni Pelhura';
+  const ldJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pelhura","item":canon}]}]});
 
-  const cardsHtml = pelEntries.map(({ fab, slug }) => {
-    const img = clImg(photoUrl((fab.photos || [])[0]), 400);
-    return `<a class="art-card" href="/pelhura/${slug}/">
-      <div class="art-card-img">${img ? `<img src="${esc(img)}" alt="${esc(fab.name||'')}" loading="lazy">` : ''}</div>
-      <div class="art-card-body">
-        <div class="art-card-name">${esc(fab.name||'')}</div>
-        ${fab.code ? `<div class="art-card-code">${esc(fab.code)}</div>` : ''}
-      </div>
-    </a>`;
-  }).join('');
+  // Build root sublinks
+  const sublinks = katOrder.length ? [
+    { href: '/pelhura/', label: 'Të gjitha', active: true },
+    ...katOrder.map(norm => ({
+      href: `/pelhura/${pelKatSlug(norm)}/`,
+      label: pelKatLabel(norm),
+    })),
+  ] : [];
 
-  const html = `<!DOCTYPE html>
-<html lang="sq">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(desc)}" />
-  <link rel="canonical" href="${canon}" />
-  <meta property="og:title" content="${esc(title)}" />
-  <meta property="og:description" content="${esc(desc)}" />
-  <meta property="og:url" content="${canon}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="${BASE_URL}/og_image.png" />
-  <meta property="og:site_name" content="Intal Albania" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"${jesc(title)}","description":"${jesc(desc)}","url":"${canon}"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pelhura","item":"${canon}"}]}]}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
-  <link rel="stylesheet" href="/css/main.css">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <style>
-${catalogCss()}
-  </style>
-</head>
-<body>
-${nf.nav}
-  <main>
-    <div class="cat-page">
-      <div class="breadcrumb"><span>PELHURA</span></div>
-      <h1 class="cat-h1">${esc(h1)}</h1>
-      <p class="cat-intro">${esc(intro)}</p>
-      <div class="cat-section"><div class="art-grid">${cardsHtml}</div></div>
-    </div>
-  </main>
-${nf.footer}
-${nf.script}
-</body>
-</html>`;
+  // Root sections — one per kat (or one flat section if no kat)
+  const sections = katOrder.length
+    ? katOrder.map(norm => ({
+        title: '',
+        id: pelKatSlug(norm),
+        items: (byKat.get(norm) || []).map(pelCardItem),
+      }))
+    : [{ title: '', items: pelEntries.map(pelCardItem) }];
 
+  // Also append __none__ items if any
+  if (byKat.has('__none__') && byKat.get('__none__').length) {
+    sections.push({ title: '', items: byKat.get('__none__').map(pelCardItem) });
+  }
+
+  const html = catalogPageHtml({
+    title, desc, canon, h1, intro: '',
+    breadcrumb: '<span>PELHURA</span>',
+    sublinks, sections,
+    ldJson,
+    navActive: 'pelhura',
+  });
   fs.writeFileSync(path.join(ROOT, 'pelhura', 'index.html'), html, 'utf8');
   console.log(`Generated /pelhura/index.html (${pelEntries.length} pelhura)`);
+
+  // Generate sub-category pages
+  for (const norm of katOrder) {
+    const katSlug = pelKatSlug(norm);
+    const katLabel = pelKatLabel(norm);
+    const entries = byKat.get(norm) || [];
+    const subCanon = `${BASE_URL}/pelhura/${katSlug}/`;
+    const subTitle = `${katLabel} — Pelhura | Intal Albania`;
+    const subDesc = `Pelhura ${katLabel} nga Intal Albania. Material pambuku natyral për prodhim cilësor. Shitje me shumicë.`;
+    const subH1 = `Koleksioni Pelhura`;
+    const subLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":subTitle,"description":subDesc,"url":subCanon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pelhura","item":canon},{"@type":"ListItem","position":2,"name":katLabel,"item":subCanon}]}]});
+
+    const subSublinks = [
+      { href: '/pelhura/', label: 'Të gjitha' },
+      ...katOrder.map(n => ({
+        href: `/pelhura/${pelKatSlug(n)}/`,
+        label: pelKatLabel(n),
+        active: n === norm,
+      })),
+    ];
+    const subSections = [{ title: '', items: entries.map(pelCardItem) }];
+
+    const subHtml = catalogPageHtml({
+      title: subTitle, desc: subDesc, canon: subCanon,
+      h1: subH1, intro: '',
+      breadcrumb: `<a href="/pelhura/">PELHURA</a><span class="bc-sep">/</span><span>${esc(katLabel.toUpperCase())}</span>`,
+      sublinks: subSublinks,
+      sections: subSections,
+      ldJson: subLdJson,
+      navActive: 'pelhura',
+    });
+
+    const subDir = path.join(ROOT, 'pelhura', katSlug);
+    ensureDir(subDir);
+    fs.writeFileSync(path.join(subDir, 'index.html'), subHtml, 'utf8');
+    catUrls.push(subCanon);
+    console.log(`Generated /pelhura/${katSlug}/ (${entries.length} pelhura)`);
+  }
+
+  return catUrls;
 }
 
 /* ── Homepage static showcase inject ────────────────────────── */
@@ -1981,7 +2041,7 @@ ${nf.script}
 }
 
 /* ── Sitemap ─────────────────────────────────────────────────── */
-function buildSitemap(artEntries, pelEntries, catUrls, pelDups) {
+function buildSitemap(artEntries, pelEntries, catUrls, pelDups, pelCatUrls) {
   const pelDupSlugs = new Set((pelDups || []).map(d => d.dup));
 
   const staticUrls = [
@@ -1994,6 +2054,7 @@ function buildSitemap(artEntries, pelEntries, catUrls, pelDups) {
 
   // Category URLs with lastmod
   const catUrlsWithDate = (catUrls || []).map(u => ({ ...u, lastmod: TODAY }));
+  const pelCatUrlsWithDate = (pelCatUrls || []).map(u => ({ loc: u, lastmod: TODAY, priority: '0.7' }));
 
   // Article URLs: no lastmod (no updatedAt in Firestore), with image:image
   const artUrls = artEntries.map(({ art, slug }) => {
@@ -2014,6 +2075,7 @@ function buildSitemap(artEntries, pelEntries, catUrls, pelDups) {
   const rows = [
     ...staticUrls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`),
     ...catUrlsWithDate.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`),
+    ...pelCatUrlsWithDate.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`),
     ...artUrls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <priority>${u.priority}</priority>${u.imgBlock}\n  </url>`),
     ...pelUrls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <priority>${u.priority}</priority>${u.imgBlock}\n  </url>`),
   ].join('\n\n');
@@ -2265,7 +2327,7 @@ async function main() {
 
   // Generate catalog & category pages (Faza 3)
   generateArtikujtPage(artEntries);
-  generatePelhuraPage(pelEntries);
+  const pelCatUrls = generatePelhuraPage(pelEntries);
   const catUrls = generateCategoryPages(artEntries);
   injectHomepageShowcase(artEntries);
 
@@ -2275,10 +2337,10 @@ async function main() {
   generate404();
 
   // Write sitemap (with image sitemap, no lastmod for products)
-  const sitemap = buildSitemap(artEntries, pelEntries, catUrls, pelDups);
+  const sitemap = buildSitemap(artEntries, pelEntries, catUrls, pelDups, pelCatUrls);
   const pelCanonCount = pelEntries.filter(({ slug }) => !pelDups.some(d => d.dup === slug)).length;
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
-  console.log(`Updated sitemap.xml (${4 + catUrls.length + artSlugs.length + pelCanonCount} URLs, me image sitemap)`);
+  console.log(`Updated sitemap.xml (${4 + catUrls.length + pelCatUrls.length + artSlugs.length + pelCanonCount} URLs, me image sitemap)`);
 
   console.log('Done.');
 
