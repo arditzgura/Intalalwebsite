@@ -383,10 +383,22 @@ document.addEventListener('DOMContentLoaded', applyDrawerContact);
       sticky.className = 'mob-chips-sticky';
       catSublinks.parentNode.insertBefore(sticky, catSublinks);
       sticky.appendChild(catSublinks);
+      // Also include second chip row (stinore type sublinks) in sticky wrapper
+      var catSublinks2 = sticky.parentNode.querySelector('.cat-sublinks-type');
+      if (catSublinks2) {
+        catSublinks2.classList.add('mob-chips');
+        sticky.appendChild(catSublinks2);
+      }
       requestAnimationFrame(function () {
         var active = catSublinks.querySelector('.cat-sublink.active');
         if (active) {
           catSublinks.scrollLeft = active.offsetLeft - catSublinks.clientWidth / 2 + active.offsetWidth / 2;
+        }
+        if (catSublinks2) {
+          var active2 = catSublinks2.querySelector('.cat-sublink.active');
+          if (active2) {
+            catSublinks2.scrollLeft = active2.offsetLeft - catSublinks2.clientWidth / 2 + active2.offsetWidth / 2;
+          }
         }
         window.addEventListener('scroll', function () {
           sticky.classList.toggle('shadowed', window.scrollY > 4);

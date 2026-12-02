@@ -1333,16 +1333,23 @@ function catalogCss() {
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
     .cat-section{margin-top:40px;}
-    .cat-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:700;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;}`;
+    .cat-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:700;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;}
+    .cat-sublinks + .cat-sublinks-type{margin-top:-20px;}`;
 }
 
 /* ── Catalog page template ───────────────────────────────────── */
 function catalogPageHtml(opts) {
-  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sections, ldJson } = opts;
+  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sublinks2, sections, ldJson } = opts;
   const nf = catalogNavFooter();
 
   const sublinksHtml = (sublinks && sublinks.length)
     ? `<div class="cat-sublinks">${sublinks.map(sl =>
+        `<a href="${esc(sl.href)}" class="cat-sublink${sl.active?' active':''}">${esc(sl.label)}</a>`
+      ).join('')}</div>`
+    : '';
+
+  const sublinks2Html = (sublinks2 && sublinks2.length)
+    ? `<div class="cat-sublinks cat-sublinks-type">${sublinks2.map(sl =>
         `<a href="${esc(sl.href)}" class="cat-sublink${sl.active?' active':''}">${esc(sl.label)}</a>`
       ).join('')}</div>`
     : '';
@@ -1396,6 +1403,7 @@ ${nf.nav}
       <div class="breadcrumb">${breadcrumb || ''}</div>
       <h1 class="cat-h1">${esc(h1)}</h1>
       ${sublinksHtml}
+      ${sublinks2Html}
       ${contentHtml}
     </div>
   </main>
@@ -1453,6 +1461,18 @@ function getStinoreKat(art) {
 
 function normSub(s) { return (s||'').toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').trim(); }
 function normKat(k) { return (k||'').toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').trim(); }
+
+/* For Stinore: returns first NON-seasonal kat value (article type) */
+function getStinoreArtType(art) {
+  const k = art.kat;
+  if (!k) return null;
+  const arr = Array.isArray(k) ? k : [k];
+  for (const v of arr) {
+    const nv = normKat(v);
+    if (!STINORE_SEASONS.has(nv)) return nv;
+  }
+  return null;
+}
 
 function getArtSub(art) {
   const s = art.sub;
@@ -1577,6 +1597,31 @@ function generateCategoryPages(artEntries) {
           active: k === katKey,
         })),
       ];
+
+      // For stinore L2: compute article types within this season for sublinks2
+      let katSublinks2 = null;
+      let stinoreTypeData = null;
+      if (subKey === 'stinore') {
+        stinoreTypeData = {};
+        for (const entry of katEntries) {
+          const artType = getStinoreArtType(entry.art);
+          const typeKey = artType ? slugify(artType) : '__none__';
+          if (!stinoreTypeData[typeKey]) stinoreTypeData[typeKey] = { type: artType, entries: [] };
+          if (!stinoreTypeData[typeKey].entries.find(e => e.slug === entry.slug))
+            stinoreTypeData[typeKey].entries.push(entry);
+        }
+        const typeKeys = Object.keys(stinoreTypeData).filter(k => k !== '__none__' && stinoreTypeData[k].entries.length >= 1);
+        if (typeKeys.length > 0) {
+          katSublinks2 = [
+            { href: `/artikujt/stinore/${katKey}/`, label: 'Të gjitha', active: true },
+            ...typeKeys.map(tk => ({
+              href: `/artikujt/stinore/${katKey}/${tk}/`,
+              label: KAT_LABELS[stinoreTypeData[tk].type] || (stinoreTypeData[tk].type ? stinoreTypeData[tk].type.charAt(0).toUpperCase() + stinoreTypeData[tk].type.slice(1) : tk),
+            })),
+          ];
+        }
+      }
+
       const katHtml = catalogPageHtml({
         title: katTitle,
         desc: katDesc,
@@ -1585,6 +1630,7 @@ function generateCategoryPages(artEntries) {
         intro: '',
         breadcrumb: katBreadcrumb,
         sublinks: katSublinks,
+        sublinks2: katSublinks2,
         ldJson: katLdJson,
         sections: [{ title: '', items: katEntries.map(e => ({
           href: `/artikull/${e.slug}/`,
@@ -1599,6 +1645,61 @@ function generateCategoryPages(artEntries) {
       fs.writeFileSync(path.join(katDir, 'index.html'), katHtml, 'utf8');
       catUrls.push({ loc: katCanon, priority: '0.70' });
       console.log(`    Sub-cat: /artikujt/${subKey}/${katKey}/  (${katEntries.length} art.)`);
+
+      // For stinore: generate L3 pages /artikujt/stinore/dimer/bluze/ etc.
+      if (subKey === 'stinore' && stinoreTypeData) {
+        const typeKeys = Object.keys(stinoreTypeData).filter(k => k !== '__none__' && stinoreTypeData[k].entries.length >= 1);
+        for (const typeKey of typeKeys) {
+          const { type, entries: typeEntries } = stinoreTypeData[typeKey];
+          const typeLabel = KAT_LABELS[type] || (type ? type.charAt(0).toUpperCase() + type.slice(1) : typeKey);
+          const typeCanon = `${BASE_URL}/artikujt/stinore/${katKey}/${typeKey}/`;
+          const typeTitle = `${typeLabel} ${katLabel.toLowerCase()} | Intal Albania`;
+          const typeDesc = `${typeLabel} stinorë ${katLabel.toLowerCase()} — prodhim Intal Albania, shitje me shumicë.`;
+          const typeBreadcrumb = `<a href="/artikujt/">ARTIKUJT</a><span class="bc-sep">/</span><a href="/artikujt/stinore/">STINORE</a><span class="bc-sep">/</span><a href="/artikujt/stinore/${katKey}/">${katLabel.toUpperCase()}</a><span class="bc-sep">/</span><span>${typeLabel.toUpperCase()}</span>`;
+          const typeLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":typeTitle,"description":typeDesc,"url":typeCanon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Artikujt","item":`${BASE_URL}/artikujt/`},{"@type":"ListItem","position":2,"name":"Stinore","item":`${BASE_URL}/artikujt/stinore/`},{"@type":"ListItem","position":3,"name":katLabel,"item":`${BASE_URL}/artikujt/stinore/${katKey}/`},{"@type":"ListItem","position":4,"name":typeLabel,"item":typeCanon}]}]});
+          // Row 1: season chips with current season active
+          const l3Sublinks = [
+            { href: `/artikujt/stinore/`, label: 'Të gjitha' },
+            ...katKeys.map(k => ({
+              href: `/artikujt/stinore/${k}/`,
+              label: KAT_LABELS[bySubKat['stinore'][k].kat] || (bySubKat['stinore'][k].kat ? bySubKat['stinore'][k].kat.charAt(0).toUpperCase() + bySubKat['stinore'][k].kat.slice(1) : k),
+              active: k === katKey,
+            })),
+          ];
+          // Row 2: type chips within this season, current type active
+          const l3Sublinks2 = [
+            { href: `/artikujt/stinore/${katKey}/`, label: 'Të gjitha' },
+            ...typeKeys.map(tk => ({
+              href: `/artikujt/stinore/${katKey}/${tk}/`,
+              label: KAT_LABELS[stinoreTypeData[tk].type] || (stinoreTypeData[tk].type ? stinoreTypeData[tk].type.charAt(0).toUpperCase() + stinoreTypeData[tk].type.slice(1) : tk),
+              active: tk === typeKey,
+            })),
+          ];
+          const typeHtml = catalogPageHtml({
+            title: typeTitle,
+            desc: typeDesc,
+            canon: typeCanon,
+            h1: `Koleksioni ${label}`,
+            intro: '',
+            breadcrumb: typeBreadcrumb,
+            sublinks: l3Sublinks,
+            sublinks2: l3Sublinks2,
+            ldJson: typeLdJson,
+            sections: [{ title: '', items: typeEntries.map(e => ({
+              href: `/artikull/${e.slug}/`,
+              name: e.art.name || '',
+              code: e.art.code || '',
+              img: clImg(photoUrl((e.art.photos || [])[0]), 400),
+              alt: artAlt(e.art, 0),
+            }))}],
+          });
+          const typeDir = path.join(ROOT, 'artikujt', 'stinore', katKey, typeKey);
+          ensureDir(typeDir);
+          fs.writeFileSync(path.join(typeDir, 'index.html'), typeHtml, 'utf8');
+          catUrls.push({ loc: typeCanon, priority: '0.65' });
+          console.log(`      L3-cat: /artikujt/stinore/${katKey}/${typeKey}/  (${typeEntries.length} art.)`);
+        }
+      }
     }
   }
 
