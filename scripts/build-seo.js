@@ -1395,7 +1395,6 @@ ${nf.nav}
     <div class="cat-page">
       <div class="breadcrumb">${breadcrumb || ''}</div>
       <h1 class="cat-h1">${esc(h1)}</h1>
-      <p class="cat-intro">${esc(intro)}</p>
       ${sublinksHtml}
       ${contentHtml}
     </div>
@@ -1566,18 +1565,26 @@ function generateCategoryPages(artEntries) {
       const katCanon = `${BASE_URL}/artikujt/${subKey}/${katKey}/`;
       const katTitle = `${katLabel} pambuku për ${label.toLowerCase()} me shumicë | Intal Albania`;
       const katDesc = `${katLabel} pambuku për ${label.toLowerCase()} — prodhim Intal Albania, Tiranë. Cilësi e lartë, shitje me shumicë, masa të plota.`;
-      const katH1 = `${katLabel} për ${label}`;
-      const katIntro = `${katLabel} pambuku për ${label.toLowerCase()} prodhuar nga fabrika Intal Albania. Disponibël me shumicë, direkt nga prodhuesi.`;
+      const katH1 = `Koleksioni ${label}`;
       const katBreadcrumb = `<a href="/artikujt/">ARTIKUJT</a><span class="bc-sep">/</span><a href="/artikujt/${subKey}/">${label.toUpperCase()}</a><span class="bc-sep">/</span><span>${katLabel.toUpperCase()}</span>`;
       const katLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":katTitle,"description":katDesc,"url":katCanon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Artikujt","item":`${BASE_URL}/artikujt/`},{"@type":"ListItem","position":2,"name":label,"item":`${BASE_URL}/artikujt/${subKey}/`},{"@type":"ListItem","position":3,"name":katLabel,"item":katCanon}]}]});
+      // Sub-page shows parent's filter chips with current active
+      const katSublinks = [
+        { href: `/artikujt/${subKey}/`, label: 'Të gjitha' },
+        ...katKeys.map(k => ({
+          href: `/artikujt/${subKey}/${k}/`,
+          label: KAT_LABELS[bySubKat[subKey][k].kat] || (bySubKat[subKey][k].kat ? bySubKat[subKey][k].kat.charAt(0).toUpperCase() + bySubKat[subKey][k].kat.slice(1) : k),
+          active: k === katKey,
+        })),
+      ];
       const katHtml = catalogPageHtml({
         title: katTitle,
         desc: katDesc,
         canon: katCanon,
         h1: katH1,
-        intro: katIntro,
+        intro: '',
         breadcrumb: katBreadcrumb,
-        sublinks: [],
+        sublinks: katSublinks,
         ldJson: katLdJson,
         sections: [{ title: '', items: katEntries.map(e => ({
           href: `/artikull/${e.slug}/`,
