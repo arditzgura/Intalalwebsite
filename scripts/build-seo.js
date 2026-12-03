@@ -1334,7 +1334,8 @@ function catalogCss() {
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
     .cat-section{margin-top:40px;}
     .cat-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:700;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;}
-    .cat-sublinks + .cat-sublinks-type{margin-top:-20px;}`;
+    .cat-sublinks + .cat-sublinks-type{margin-top:-20px;}
+    @media(max-width:768px){.cat-sublinks.mob-chips + .cat-sublinks-type.mob-chips{margin-top:2px;}}`;
 }
 
 /* ── Catalog page template ───────────────────────────────────── */
@@ -1534,8 +1535,8 @@ function generateCategoryPages(artEntries) {
     const canon = `${BASE_URL}/artikujt/${subKey}/`;
     const title = `Të brendshme për ${label.toLowerCase()} | Intal Albania`;
     const desc = `Koleksioni i plotë i të brendshmeve për ${label.toLowerCase()} — bluza, fanella, kanatjere, mbathje dhe më shumë. Prodhim Intal Albania, shitje me shumicë.`;
-    const h1 = `Të brendshme për ${label}`;
-    const intro = `Koleksioni i të brendshmeve për ${label.toLowerCase()} prodhuar nga Intal Albania — fabrikë shqiptare me mbi 30 vite eksperiencë. Pambuk 100%, disponibël me shumicë.`;
+    const h1 = `Koleksioni ${label}`;
+    const intro = '';
 
     // Build sub-category links (only those with ≥2 products)
     const sublinks = [];
