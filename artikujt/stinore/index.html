@@ -468,7 +468,8 @@
     (function(){var y=new Date().getFullYear();['cp-yr','cp-yr-drawer'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=y;});})();
     window.toggleNavSearch=function(e){var w=document.getElementById('navbar-search'),inp=document.getElementById('navbar-search-input');if(!w)return;if(!w.classList.contains('open')){w.classList.add('open');setTimeout(function(){inp&&inp.focus();},260);}};
     document.addEventListener('click',function(e){var w=document.getElementById('navbar-search');if(w&&!w.contains(e.target))w.classList.remove('open');});
-    document.addEventListener('DOMContentLoaded',function(){var inp=document.getElementById('navbar-search-input');if(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&inp.value.trim()){window.location.href='/artikujt/#kerkim/'+encodeURIComponent(inp.value.trim());}});}});
+    document.addEventListener('DOMContentLoaded',function(){var inp=document.getElementById('navbar-search-input');if(inp){var _nt=null;inp.addEventListener('input',function(){var q=inp.value.trim();if(window._searchCallback){window._searchCallback(q);}else if(q.length>=2){clearTimeout(_nt);_nt=setTimeout(function(){window.location.href='/artikujt/?q='+encodeURIComponent(q);},400);}else{clearTimeout(_nt);}});inp.addEventListener('keydown',function(e){if(e.key==='Enter'){clearTimeout(_nt);var q=inp.value.trim();if(!window._searchCallback&&q)window.location.href='/artikujt/?q='+encodeURIComponent(q);}});inp.addEventListener('search',function(){if(!inp.value&&window._searchCallback)window._searchCallback('');});}});
   </script>
+
 </body>
 </html>
