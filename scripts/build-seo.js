@@ -1565,7 +1565,7 @@ function generateCategoryPages(artEntries) {
       const { kat, entries: katEntries } = bySubKat[subKey][katKey];
       const katLabel = kat ? (KAT_LABELS[kat] || (kat.charAt(0).toUpperCase() + kat.slice(1))) : '';
       sections.push({
-        title: katLabel,
+        title: '',
         items: katEntries.map(e => ({
           href: `/artikull/${e.slug}/`,
           name: e.art.name || '',
