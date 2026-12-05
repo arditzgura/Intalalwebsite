@@ -23,13 +23,9 @@
     *{box-sizing:border-box;margin:0;padding:0;}
     body{font-family:'Switzer',sans-serif;background:#fff;color:#0a0a0a;min-height:100vh;padding-top:64px;}
     .cat-page{max-width:1200px;margin:0 auto;padding:28px 20px 80px;}
-    .breadcrumb{font-size:13px;color:#555;margin-bottom:16px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
-    .breadcrumb a{color:#555;text-decoration:none;}
-    .breadcrumb a:hover{color:#C8003E;}
-    .bc-sep{color:#999;font-weight:300;}
     .cat-h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;}
     .cat-intro{font-size:14px;line-height:1.6;color:#555;max-width:640px;margin-bottom:32px;}
-    .cat-sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+    .cat-sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;position:sticky;top:64px;z-index:20;background:#fff;padding:10px 0 10px;}
     .cat-sublink{padding:7px 14px;border:1.5px solid #e0e0e0;font-size:11px;font-weight:600;letter-spacing:0.5px;text-decoration:none;color:#0a0a0a;text-transform:uppercase;transition:all .15s;}
     .cat-sublink:hover,.cat-sublink.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a;}
     .art-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;}
@@ -48,9 +44,9 @@
     @media(max-width:768px){
       .cat-sublinks.mob-chips + .cat-sublinks-type.mob-chips{margin-top:2px;}
       .cat-page{padding-top:12px;}
-      .breadcrumb{margin-bottom:8px;}
       .cat-h1{margin-bottom:10px;}
       .cat-section{margin-top:20px;}
+      .cat-sublinks{top:56px;padding:8px 0;}
     }
   </style>
 </head>
@@ -114,7 +110,6 @@
 
   <main>
     <div class="cat-page">
-      <div class="breadcrumb"><span>ARTIKUJT</span></div>
       <h1 class="cat-h1">Koleksioni i të brendshmeve</h1>
       <div class="cat-sublinks"><a href="/artikujt/meshkuj/" class="cat-sublink">Meshkuj</a><a href="/artikujt/femra/" class="cat-sublink">Femra</a><a href="/artikujt/femije/" class="cat-sublink">Fëmijë</a><a href="/artikujt/stinore/" class="cat-sublink">Stinore</a></div>
       
