@@ -369,7 +369,23 @@ document.addEventListener('DOMContentLoaded', applyDrawerContact);
   var isSub = !isArtRoot && !isPelhuraRoot;
 
   function initFilter() {
-    var catSublinks = document.querySelector('.cat-sublinks:not(.mob-main-cats)');
+    // New static pages already have mob-main-cats in HTML — only center active sub-chip
+    var hasToplinks = document.querySelector('.cat-sublinks.mob-main-cats');
+    if (hasToplinks) {
+      var subChips = document.querySelector('.cat-sublinks.mob-chips');
+      if (subChips) {
+        requestAnimationFrame(function () {
+          var active = subChips.querySelector('.cat-sublink.active');
+          if (active) {
+            subChips.scrollLeft = active.offsetLeft - subChips.clientWidth / 2 + active.offsetWidth / 2;
+          }
+        });
+      }
+      return;
+    }
+
+    // Legacy pages (old structure without toplinks)
+    var catSublinks = document.querySelector('.cat-sublinks');
     if (!catSublinks) return;
 
     if (isArtRoot || isPelhuraRoot) {
@@ -383,7 +399,6 @@ document.addEventListener('DOMContentLoaded', applyDrawerContact);
       sticky.className = 'mob-chips-sticky';
       catSublinks.parentNode.insertBefore(sticky, catSublinks);
       sticky.appendChild(catSublinks);
-      // Also include second chip row (stinore type sublinks) in sticky wrapper
       var catSublinks2 = sticky.parentNode.querySelector('.cat-sublinks-type');
       if (catSublinks2) {
         catSublinks2.classList.add('mob-chips');
