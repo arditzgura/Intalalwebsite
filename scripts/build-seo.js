@@ -1304,7 +1304,7 @@ function catalogNavFooter(activeLink = 'artikujt') {
     (function(){var y=new Date().getFullYear();['cp-yr','cp-yr-drawer'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=y;});})();
     window.toggleNavSearch=function(e){var w=document.getElementById('navbar-search'),inp=document.getElementById('navbar-search-input');if(!w)return;if(!w.classList.contains('open')){w.classList.add('open');setTimeout(function(){inp&&inp.focus();},260);}};
     document.addEventListener('click',function(e){var w=document.getElementById('navbar-search');if(w&&!w.contains(e.target))w.classList.remove('open');});
-    document.addEventListener('DOMContentLoaded',function(){var inp=document.getElementById('navbar-search-input');if(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&inp.value.trim()){window.location.href='/artikujt/#kerkim/'+encodeURIComponent(inp.value.trim());}});}});
+    document.addEventListener('DOMContentLoaded',function(){var inp=document.getElementById('navbar-search-input');if(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&inp.value.trim()){var q=inp.value.trim();if(window._searchCallback){window._searchCallback(q);}else{window.location.href='/artikujt/?q='+encodeURIComponent(q);}}});}});
   </script>`
   };
 }
@@ -1340,7 +1340,7 @@ function catalogCss() {
 
 /* ── Catalog page template ───────────────────────────────────── */
 function catalogPageHtml(opts) {
-  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sublinks2, sections, ldJson, navActive } = opts;
+  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sublinks2, sections, ldJson, navActive, extraScript } = opts;
   const nf = catalogNavFooter(navActive || 'artikujt');
 
   const sublinksHtml = (sublinks && sublinks.length)
@@ -1411,6 +1411,7 @@ ${nf.nav}
 
 ${nf.footer}
 ${nf.script}
+${extraScript ? `<script>\n${extraScript}\n</script>` : ''}
 </body>
 </html>`;
 }
@@ -1751,7 +1752,58 @@ function generateArtikujtPage(artEntries) {
 
   const breadcrumb = `<span>ARTIKUJT</span>`;
   const artLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Artikujt","item":canon}]}]});
-  const html = catalogPageHtml({ title, desc, canon, h1, intro, breadcrumb, sublinks, sections, ldJson: artLdJson });
+  const searchScript = `(function(){
+  var _c=null;
+  function gc(){if(!_c)_c=Array.prototype.slice.call(document.querySelectorAll('.art-card'));return _c;}
+  function norm(s){return(s||'').toLowerCase();}
+  function hit(card,lq){
+    var n=norm((card.querySelector('.art-card-name')||{}).textContent);
+    var c=norm((card.querySelector('.art-card-code')||{}).textContent);
+    return n.indexOf(lq)>-1||c.indexOf(lq)>-1;
+  }
+  function run(q){
+    var lq=norm(q);
+    var cs=gc();
+    var sb=document.querySelector('.cat-sublinks');
+    var noEl=document.getElementById('_srnr');
+    if(!lq){
+      cs.forEach(function(c){c.style.display='';});
+      document.querySelectorAll('.cat-section').forEach(function(s){s.style.display='';});
+      if(sb)sb.style.display='';
+      if(noEl)noEl.remove();
+      if(window._setSearchCount)window._setSearchCount(0,0);
+      return;
+    }
+    if(sb)sb.style.display='none';
+    var n=0;
+    cs.forEach(function(c){var v=hit(c,lq);c.style.display=v?'':'none';if(v)n++;});
+    document.querySelectorAll('.cat-section').forEach(function(s){
+      var any=false;
+      s.querySelectorAll('.art-card').forEach(function(c){if(c.style.display!=='none')any=true;});
+      s.style.display=any?'':'none';
+    });
+    if(!n){
+      if(!noEl){
+        noEl=document.createElement('div');noEl.id='_srnr';
+        noEl.style.cssText='padding:60px 0;text-align:center;color:#aaa;font-size:13px;';
+        noEl.innerHTML='Nuk u gjet asnjë artikull për "<strong>'+q+'</strong>"';
+        var pg=document.querySelector('.cat-page');if(pg)pg.appendChild(noEl);
+      }
+    }else{if(noEl)noEl.remove();}
+    if(window._setSearchCount)window._setSearchCount(n,cs.length);
+  }
+  window._searchCallback=function(q){run(q);};
+  document.addEventListener('DOMContentLoaded',function(){
+    var uq=(new URLSearchParams(window.location.search)).get('q')||window._pendingSearchQ||'';
+    if(uq){
+      if(window.openSearch)window.openSearch();
+      var inp=document.getElementById('search-input');
+      if(inp){inp.value=uq;inp.dispatchEvent(new Event('input'));}
+      run(uq);
+    }
+  });
+})();`;
+  const html = catalogPageHtml({ title, desc, canon, h1, intro, breadcrumb, sublinks, sections, ldJson: artLdJson, extraScript: searchScript });
   const dir = path.join(ROOT, 'artikujt');
   ensureDir(dir);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');

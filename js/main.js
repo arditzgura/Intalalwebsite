@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function doRedirect(q) {
       if (q.length < 2) return;
-      window.location.href = 'artikujt.html?q=' + encodeURIComponent(q);
+      window.location.href = '/artikujt/?q=' + encodeURIComponent(q);
     }
 
     inp.addEventListener('input', function () {
