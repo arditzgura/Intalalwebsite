@@ -1315,7 +1315,7 @@ function catalogCss() {
     .cat-page{max-width:1200px;margin:0 auto;padding:28px 20px 80px;}
     .cat-h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;}
     .cat-intro{font-size:14px;line-height:1.6;color:#555;max-width:640px;margin-bottom:32px;}
-    .cat-sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;position:sticky;top:64px;z-index:20;background:#fff;padding:10px 0 10px;}
+    .cat-sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;position:sticky;top:64px;z-index:20;background:#fff;padding:12px 0 10px;}
     .cat-sublink{padding:7px 14px;border:1.5px solid #e0e0e0;font-size:11px;font-weight:600;letter-spacing:0.5px;text-decoration:none;color:#0a0a0a;text-transform:uppercase;transition:all .15s;}
     .cat-sublink:hover,.cat-sublink.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a;}
     .art-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;}
@@ -1336,7 +1336,7 @@ function catalogCss() {
       .cat-page{padding-top:12px;}
       .cat-h1{margin-bottom:10px;}
       .cat-section{margin-top:20px;}
-      .cat-sublinks{top:56px;padding:8px 0;}
+      .cat-sublinks{top:56px;padding:8px 0 8px;}
     }`;
 }
 
@@ -1403,9 +1403,9 @@ ${nf.nav}
 
   <main>
     <div class="cat-page">
-      <h1 class="cat-h1">${esc(h1)}</h1>
       ${sublinksHtml}
       ${sublinks2Html}
+      <h1 class="cat-h1">${esc(h1)}</h1>
       ${contentHtml}
     </div>
   </main>
