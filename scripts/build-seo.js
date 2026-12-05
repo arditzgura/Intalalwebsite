@@ -1335,6 +1335,7 @@ function catalogCss() {
     .cat-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:700;margin-bottom:20px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;}
     .cat-sublinks + .cat-sublinks-type{margin-top:-20px;}
     @media(max-width:768px){
+      body{padding-top:56px;}
       .cat-sublinks.mob-chips + .cat-sublinks-type.mob-chips{margin-top:2px;}
       .cat-h1{margin-bottom:10px;margin-top:12px;}
       .cat-section{margin-top:20px;}
