@@ -1342,7 +1342,7 @@ function catalogCss() {
 
 /* ── Catalog page template ───────────────────────────────────── */
 function catalogPageHtml(opts) {
-  const { title, desc, canon, h1, intro, breadcrumb, toplinks, sublinks, sublinks2, sections, ldJson, navActive, extraScript } = opts;
+  const { title, desc, canon, h1, intro, breadcrumb, toplinks, sublinks, sublinksClass, sublinks2, sections, ldJson, navActive, extraScript } = opts;
   const nf = catalogNavFooter(navActive || 'artikujt');
 
   const toplinksHtml = (toplinks && toplinks.length)
@@ -1352,13 +1352,13 @@ function catalogPageHtml(opts) {
     : '';
 
   const sublinksHtml = (sublinks && sublinks.length)
-    ? `<div class="cat-sublinks">${sublinks.map(sl =>
+    ? `<div class="cat-sublinks${sublinksClass ? ' '+sublinksClass : ''}">${sublinks.map(sl =>
         `<a href="${esc(sl.href)}" class="cat-sublink${sl.active?' active':''}">${esc(sl.label)}</a>`
       ).join('')}</div>`
     : '';
 
   const sublinks2Html = (sublinks2 && sublinks2.length)
-    ? `<div class="cat-sublinks cat-sublinks-type">${sublinks2.map(sl =>
+    ? `<div class="cat-sublinks cat-sublinks-type mob-chips">${sublinks2.map(sl =>
         `<a href="${esc(sl.href)}" class="cat-sublink${sl.active?' active':''}">${esc(sl.label)}</a>`
       ).join('')}</div>`
     : '';
@@ -1410,9 +1410,9 @@ ${nf.nav}
   <main>
     <div class="cat-page">
       ${toplinksHtml}
+      <h1 class="cat-h1">${esc(h1)}</h1>
       ${sublinksHtml}
       ${sublinks2Html}
-      <h1 class="cat-h1">${esc(h1)}</h1>
       ${contentHtml}
     </div>
   </main>
@@ -1587,7 +1587,7 @@ function generateCategoryPages(artEntries) {
 
     const breadcrumb = `<a href="/artikujt/">ARTIKUJT</a><span class="bc-sep">/</span><span>${label.toUpperCase()}</span>`;
     const subLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Artikujt","item":`${BASE_URL}/artikujt/`},{"@type":"ListItem","position":2,"name":label,"item":canon}]}]});
-    const html = catalogPageHtml({ title, desc, canon, h1, intro, toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })), sublinks, sections, ldJson: subLdJson });
+    const html = catalogPageHtml({ title, desc, canon, h1, intro, toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })), sublinks, sublinksClass: 'mob-chips', sections, ldJson: subLdJson });
     const dir = path.join(ROOT, 'artikujt', subKey);
     ensureDir(dir);
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
@@ -1647,6 +1647,7 @@ function generateCategoryPages(artEntries) {
         intro: '',
         toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })),
         sublinks: katSublinks,
+        sublinksClass: 'mob-chips',
         sublinks2: katSublinks2,
         ldJson: katLdJson,
         sections: [{ title: '', items: katEntries.map(e => ({
@@ -1700,6 +1701,7 @@ function generateCategoryPages(artEntries) {
             intro: '',
             toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })),
             sublinks: l3Sublinks,
+            sublinksClass: 'mob-chips',
             sublinks2: l3Sublinks2,
             ldJson: typeLdJson,
             sections: [{ title: '', items: typeEntries.map(e => ({
