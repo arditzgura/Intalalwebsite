@@ -1312,10 +1312,11 @@ function catalogNavFooter(activeLink = 'artikujt') {
 function catalogCss() {
   return `    *{box-sizing:border-box;margin:0;padding:0;}
     body{font-family:'Switzer',sans-serif;background:#fff;color:#0a0a0a;min-height:100vh;padding-top:64px;}
-    .cat-page{max-width:1200px;margin:0 auto;padding:28px 20px 80px;}
-    .cat-h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;}
+    .cat-page{max-width:1200px;margin:0 auto;padding:0 20px 80px;}
+    .cat-h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-0.5px;margin-bottom:12px;margin-top:14px;}
     .cat-intro{font-size:14px;line-height:1.6;color:#555;max-width:640px;margin-bottom:32px;}
-    .cat-sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;position:sticky;top:64px;z-index:20;background:#fff;padding:12px 0 10px;}
+    .cat-sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .cat-sublinks.mob-main-cats{position:sticky;top:64px;z-index:20;background:#fff;padding:10px 0;margin-bottom:0;}
     .cat-sublink{padding:7px 14px;border:1.5px solid #e0e0e0;font-size:11px;font-weight:600;letter-spacing:0.5px;text-decoration:none;color:#0a0a0a;text-transform:uppercase;transition:all .15s;}
     .cat-sublink:hover,.cat-sublink.active{background:#0a0a0a;color:#fff;border-color:#0a0a0a;}
     .art-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;}
@@ -1333,17 +1334,22 @@ function catalogCss() {
     .cat-sublinks + .cat-sublinks-type{margin-top:-20px;}
     @media(max-width:768px){
       .cat-sublinks.mob-chips + .cat-sublinks-type.mob-chips{margin-top:2px;}
-      .cat-page{padding-top:12px;}
-      .cat-h1{margin-bottom:10px;}
+      .cat-h1{margin-bottom:10px;margin-top:12px;}
       .cat-section{margin-top:20px;}
-      .cat-sublinks{top:56px;padding:8px 0 8px;}
+      .cat-sublinks.mob-main-cats{top:56px;padding:8px 0;}
     }`;
 }
 
 /* ── Catalog page template ───────────────────────────────────── */
 function catalogPageHtml(opts) {
-  const { title, desc, canon, h1, intro, breadcrumb, sublinks, sublinks2, sections, ldJson, navActive, extraScript } = opts;
+  const { title, desc, canon, h1, intro, breadcrumb, toplinks, sublinks, sublinks2, sections, ldJson, navActive, extraScript } = opts;
   const nf = catalogNavFooter(navActive || 'artikujt');
+
+  const toplinksHtml = (toplinks && toplinks.length)
+    ? `<div class="cat-sublinks mob-main-cats">${toplinks.map(sl =>
+        `<a href="${esc(sl.href)}" class="cat-sublink${sl.active?' active':''}">${esc(sl.label)}</a>`
+      ).join('')}</div>`
+    : '';
 
   const sublinksHtml = (sublinks && sublinks.length)
     ? `<div class="cat-sublinks">${sublinks.map(sl =>
@@ -1403,6 +1409,7 @@ ${nf.nav}
 
   <main>
     <div class="cat-page">
+      ${toplinksHtml}
       ${sublinksHtml}
       ${sublinks2Html}
       <h1 class="cat-h1">${esc(h1)}</h1>
@@ -1530,6 +1537,13 @@ function generateCategoryPages(artEntries) {
     }
   }
 
+  const mainToplinks = [
+    { href: '/artikujt/meshkuj/', label: 'Meshkuj' },
+    { href: '/artikujt/femra/', label: 'Femra' },
+    { href: '/artikujt/femije/', label: 'Fëmijë' },
+    { href: '/artikujt/stinore/', label: 'Stinore' },
+  ];
+
   // Generate top-level sub pages: /artikujt/meshkuj/, /artikujt/femra/, /artikujt/femije/
   for (const [subKey, entries] of Object.entries(bySub)) {
     if (entries.length < 2) continue;
@@ -1573,7 +1587,7 @@ function generateCategoryPages(artEntries) {
 
     const breadcrumb = `<a href="/artikujt/">ARTIKUJT</a><span class="bc-sep">/</span><span>${label.toUpperCase()}</span>`;
     const subLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Artikujt","item":`${BASE_URL}/artikujt/`},{"@type":"ListItem","position":2,"name":label,"item":canon}]}]});
-    const html = catalogPageHtml({ title, desc, canon, h1, intro, breadcrumb, sublinks, sections, ldJson: subLdJson });
+    const html = catalogPageHtml({ title, desc, canon, h1, intro, toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })), sublinks, sections, ldJson: subLdJson });
     const dir = path.join(ROOT, 'artikujt', subKey);
     ensureDir(dir);
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
@@ -1631,7 +1645,7 @@ function generateCategoryPages(artEntries) {
         canon: katCanon,
         h1: katH1,
         intro: '',
-        breadcrumb: katBreadcrumb,
+        toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })),
         sublinks: katSublinks,
         sublinks2: katSublinks2,
         ldJson: katLdJson,
@@ -1684,7 +1698,7 @@ function generateCategoryPages(artEntries) {
             canon: typeCanon,
             h1: `Koleksioni ${label}`,
             intro: '',
-            breadcrumb: typeBreadcrumb,
+            toplinks: mainToplinks.map(t => ({ ...t, active: t.href === `/artikujt/${subKey}/` })),
             sublinks: l3Sublinks,
             sublinks2: l3Sublinks2,
             ldJson: typeLdJson,
@@ -1804,7 +1818,7 @@ function generateArtikujtPage(artEntries) {
     }
   });
 })();`;
-  const html = catalogPageHtml({ title, desc, canon, h1, intro, breadcrumb, sublinks, sections, ldJson: artLdJson, extraScript: searchScript });
+  const html = catalogPageHtml({ title, desc, canon, h1, intro, toplinks: sublinks, sections, ldJson: artLdJson, extraScript: searchScript });
   const dir = path.join(ROOT, 'artikujt');
   ensureDir(dir);
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
