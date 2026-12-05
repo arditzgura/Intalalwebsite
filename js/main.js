@@ -369,7 +369,7 @@ document.addEventListener('DOMContentLoaded', applyDrawerContact);
   var isSub = !isArtRoot && !isPelhuraRoot;
 
   function initFilter() {
-    var catSublinks = document.querySelector('.cat-sublinks');
+    var catSublinks = document.querySelector('.cat-sublinks:not(.mob-main-cats)');
     if (!catSublinks) return;
 
     if (isArtRoot || isPelhuraRoot) {
