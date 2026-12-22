@@ -243,6 +243,41 @@ const KAT_ICONS={'Paga':'ri-group-line','Qira':'ri-building-line','Utilities':'r
   'Transport':'ri-truck-line','Mirëmbajtje':'ri-tools-line','Marketing':'ri-megaphone-line',
   'Kosto Operative':'ri-settings-line','Të Tjera':'ri-more-line'};
 
+/* Icon / emoji / color for ANY category, incl. user-created ones (matched by keyword in the name) */
+const KAT_RULES=[
+  [/telefon|celular|mobil|vodafone|one\b|telekom/i,'ri-phone-line','📞','#0ea5e9'],
+  [/tatim|taksa|tvsh|doganë|dogane|gjobë|gjobe/i,'ri-government-line','🏛️','#dc2626'],
+  [/internet|wifi|rrjet/i,'ri-wifi-line','🌐','#6366f1'],
+  [/ushqim|restorant|kafe|drekë|dreke|bar\b/i,'ri-restaurant-line','🍽️','#f97316'],
+  [/karburant|naft|benzin|gaz/i,'ri-gas-station-line','⛽','#ea580c'],
+  [/ujë|uje|ujesjell/i,'ri-drop-line','💧','#0891b2'],
+  [/rrym|energji|elektr|ndriçim|ndricim/i,'ri-flashlight-line','⚡','#1a9e6e'],
+  [/siguri|sigurim/i,'ri-shield-check-line','🛡️','#475569'],
+  [/bank|kredi|interes|komision/i,'ri-bank-line','🏦','#0d9488'],
+  [/pajisje|kompjuter|laptop|teknolog|softuer|software/i,'ri-computer-line','💻','#7c3aed'],
+  [/zyr[eë]|kancelari|letër|leter/i,'ri-file-list-3-line','📎','#b45309'],
+  [/pastrim|higjien/i,'ri-brush-line','🧹','#0284c7'],
+  [/udhëtim|udhetim|hotel|fluturim/i,'ri-plane-line','✈️','#2563eb'],
+  [/trajnim|kurs|shkoll|arsim/i,'ri-book-open-line','📚','#9333ea'],
+  [/mjek|shëndet|shendet|farmaci/i,'ri-heart-pulse-line','🩺','#e11d48'],
+  [/paga|rrog|punëtor|punetor/i,'ri-group-line','👥','#9b45d4'],
+  [/qira|ambient|lokal/i,'ri-building-line','🏢','#e07b30'],
+  [/transport|dërges|derges|kurier/i,'ri-truck-line','🚚','#1a7fc1'],
+  [/mirëmbajt|mirembajt|riparim|servis/i,'ri-tools-line','🔧','#c8003e'],
+  [/marketing|reklam|promocion/i,'ri-megaphone-line','📣','#4361ee']
+];
+const KAT_PALETTE=['#0ea5e9','#f97316','#14b8a6','#8b5cf6','#ec4899','#84cc16','#f59e0b','#06b6d4'];
+function _katRule(k){ return KAT_RULES.find(r=>r[0].test(k||'')); }
+function katIcon(k){ return KAT_ICONS[k] || (_katRule(k)||[])[1] || 'ri-price-tag-3-line'; }
+const KAT_EMOJI={'Utilities':'⚡','Kosto Operative':'⚙️','Të Tjera':'📦'};
+function katEmoji(k){ return KAT_EMOJI[k] || (_katRule(k)||[])[2] || '🏷️'; }
+function katColor(k){
+  if(KAT_COLORS[k]) return KAT_COLORS[k];
+  const r=_katRule(k); if(r) return r[3];
+  let h=0; for(const c of String(k||'')) h=(h*31+c.charCodeAt(0))>>>0;
+  return k ? KAT_PALETTE[h%KAT_PALETTE.length] : '#888';
+}
+
 function hlSearch(text,q){
   if(!q) return esc(text);
   const i=text.toLowerCase().indexOf(q.toLowerCase());
@@ -260,8 +295,8 @@ function onKatInput(q){
   if(!matches.length&&!ql){ dd.classList.remove('open'); return; }
   let html='<div class="ac-group">Kategoritë</div>';
   html+=matches.slice(0,10).map(k=>{
-    const col=KAT_COLORS[k]||'#888';
-    const ico=KAT_ICONS[k]||'ri-more-line';
+    const col=katColor(k);
+    const ico=katIcon(k);
     return `<div class="ac-opt" data-val="${esc(k)}">
       <i class="${ico}" style="color:${col};margin-right:7px"></i>${hlSearch(k,q)}
     </div>`;
@@ -376,7 +411,13 @@ function saveShpenzim(){
 /* ── List ────────────────────────────────────────────────────── */
 function renderList(){
   const q=document.getElementById('search').value.toLowerCase();
-  const kat=document.getElementById('filter-kat').value;
+  /* rebuild category filter: defaults + every category the user has created, with icons */
+  const katSel=document.getElementById('filter-kat');
+  const prevKat=katSel.value;
+  const katsAll=[...new Set([...ALL_KATS,...DB.shpenzime.map(x=>x.kategoria).filter(Boolean)])];
+  katSel.innerHTML='<option value="">Të gjitha kategoritë</option>'+
+    katsAll.map(k=>`<option value="${esc(k)}"${k===prevKat?' selected':''}>${katEmoji(k)}  ${esc(k)}</option>`).join('');
+  const kat=katSel.value;
   const status=document.getElementById('filter-status').value;
   const menyra=document.getElementById('filter-menyra').value;
   let list=DB.shpenzime.filter(x=>{
@@ -412,8 +453,8 @@ function renderList(){
   const si=(col)=>sortCol===col?`<span class="sort-arrow">${sortDir==='asc'?'↑':'↓'}</span>`:'<span class="sort-arrow muted">↕</span>';
 
   const rows=list.map(x=>{
-    const color=KAT_COLORS[x.kategoria]||'#888';
-    const icon=KAT_ICONS[x.kategoria]||'ri-more-line';
+    const color=katColor(x.kategoria);
+    const icon=katIcon(x.kategoria);
     const st=x.statusi==='paguar'||!x.statusi;
     return `<tr>
       <td onclick="openView('${x.id}')" style="cursor:pointer;">
@@ -465,8 +506,8 @@ function openView(id){
   const x = DB.shpenzime.find(s=>s.id===id); if(!x) return;
   viewId = id;
   const kat   = x.kategoria || 'Pa kategori';
-  const color = KAT_COLORS[kat]||'#888';
-  const icon  = KAT_ICONS[kat]||'ri-more-line';
+  const color = katColor(kat);
+  const icon  = katIcon(kat);
 
   /* All entries with same category */
   const historia = DB.shpenzime
@@ -532,8 +573,8 @@ function openSingle(id){
   const x=DB.shpenzime.find(s=>s.id===id); if(!x) return;
   viewId=id;
   const st=x.statusi==='paguar'||!x.statusi;
-  const color=KAT_COLORS[x.kategoria]||'#888';
-  const icon=KAT_ICONS[x.kategoria]||'ri-more-line';
+  const color=katColor(x.kategoria);
+  const icon=katIcon(x.kategoria);
   document.getElementById('view-title').innerHTML=`
     <div style="display:flex;align-items:center;gap:10px;">
       <div style="width:34px;height:34px;border-radius:8px;background:${color}20;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
