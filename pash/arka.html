@@ -17,8 +17,8 @@
     <a class="nav-item" href="index.html"><i class="ri-dashboard-2-line"></i>Paneli</a>
     <a class="nav-item" href="shpenzime.html"><i class="ri-wallet-3-line"></i>Shpenzime</a>
     <a class="nav-item" href="blerjet.html"><i class="ri-shopping-bag-line"></i>Blerjet</a>
-    <div class="nav-group-lbl"><i class="ri-safe-line"></i>Arka</div>
-    <a class="nav-item nav-child" id="nav-cash"  href="arka.html"><i class="ri-hand-coin-line"></i>Cash</a>
+    <a class="nav-group-lbl" id="nav-all" href="arka.html"><i class="ri-safe-line"></i>Arka</a>
+    <a class="nav-item nav-child" id="nav-cash"  href="arka.html#cash"><i class="ri-hand-coin-line"></i>Cash</a>
     <a class="nav-item nav-child" id="nav-banka" href="arka.html#banka"><i class="ri-bank-line"></i>Bankë</a>
     <a class="nav-item" href="furnitoret.html"><i class="ri-user-2-line"></i>Furnitorët</a>
     <a class="nav-item" href="zerat.html"><i class="ri-price-tag-3-line"></i>Zërat</a>
@@ -48,6 +48,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <div class="arka-tab-bar">
+          <button id="tab-all"   class="arka-tab"              onclick="setTab('all')"><i class="ri-safe-line"></i> Arka</button>
           <button id="tab-cash"  class="arka-tab active-cash"  onclick="setTab('cash')"><i class="ri-hand-coin-line"></i> Cash</button>
           <button id="tab-banka" class="arka-tab"              onclick="setTab('banka')"><i class="ri-bank-line"></i> Bankë</button>
         </div>
@@ -251,7 +252,8 @@
 let editId    = null;
 let editLloji = null;
 let deleteId  = null;
-let activeTab = 'cash';
+let activeTab = 'all';
+let modalTab  = 'cash';
 let typeFlt   = '';
 let katFlt    = '';
 let sortCol   = 'data';
@@ -278,17 +280,21 @@ function setBurimi(v){
 function setTab(t){
   activeTab = t; typeFlt = ''; katFlt = '';
   const katSel2 = document.getElementById('katFlt'); if(katSel2) katSel2.value = '';
-  const isCash = t === 'cash';
-  document.getElementById('tab-cash').className  = 'arka-tab' + (isCash  ? ' active-cash'  : '');
-  document.getElementById('tab-banka').className = 'arka-tab' + (!isCash ? ' active-banka' : '');
-  document.getElementById('topbar-name').textContent = isCash ? 'Arka — Cash' : 'Arka — Bankë';
-  document.getElementById('page-title').textContent  = isCash ? 'Arka — Cash' : 'Arka — Bankë';
-  document.getElementById('page-sub').textContent    = isCash
-    ? 'Hyrje dhe dalje cash — pagesa në dorë'
-    : 'Hyrje dhe dalje bankare';
-  document.getElementById('nav-cash').classList.toggle('active',  isCash);
-  document.getElementById('nav-banka').classList.toggle('active', !isCash);
-  history.replaceState(null, '', isCash ? 'arka.html' : 'arka.html#banka');
+  const T = {
+    all:   {title:'Arka — Të gjitha', sub:'Të gjitha veprimet e arkës — cash dhe bankë'},
+    cash:  {title:'Arka — Cash',      sub:'Hyrje dhe dalje cash — pagesa në dorë'},
+    banka: {title:'Arka — Bankë',     sub:'Hyrje dhe dalje bankare'}
+  }[t];
+  document.getElementById('tab-all').className   = 'arka-tab' + (t==='all'   ? ' active-all'   : '');
+  document.getElementById('tab-cash').className  = 'arka-tab' + (t==='cash'  ? ' active-cash'  : '');
+  document.getElementById('tab-banka').className = 'arka-tab' + (t==='banka' ? ' active-banka' : '');
+  document.getElementById('topbar-name').textContent = T.title;
+  document.getElementById('page-title').textContent  = T.title;
+  document.getElementById('page-sub').textContent    = T.sub;
+  document.getElementById('nav-all').classList.toggle('active',   t==='all');
+  document.getElementById('nav-cash').classList.toggle('active',  t==='cash');
+  document.getElementById('nav-banka').classList.toggle('active', t==='banka');
+  history.replaceState(null, '', t==='all' ? 'arka.html' : 'arka.html#'+t);
   updateActions();
   updateTypeFilters();
   renderList();
@@ -296,14 +302,16 @@ function setTab(t){
 
 function updateActions(){
   const el = document.getElementById('arka-actions');
+  const btn = (cls, ic, lloji, tab, label) =>
+    `<button class="${cls}" onclick="openModal('${lloji}',null,'${tab}')"><i class="${ic}"></i> ${label}</button>`;
+  const H='ri-arrow-down-circle-line', D='ri-arrow-up-circle-line';
   if(activeTab === 'cash'){
-    el.innerHTML = `
-      <button class="btn-hyrje" onclick="openModal('hyrje')"><i class="ri-arrow-down-circle-line"></i> Hyrje Cash</button>
-      <button class="btn-dalje" onclick="openModal('dalje')"><i class="ri-arrow-up-circle-line"></i> Dalje Cash</button>`;
+    el.innerHTML = btn('btn-hyrje',H,'hyrje','cash','Hyrje Cash') + btn('btn-dalje',D,'dalje','cash','Dalje Cash');
+  } else if(activeTab === 'banka'){
+    el.innerHTML = btn('btn-hyrje',H,'hyrje','banka','Hyrje Bankë') + btn('btn-dalje',D,'dalje','banka','Dalje Bankë');
   } else {
-    el.innerHTML = `
-      <button class="btn-hyrje" onclick="openModal('hyrje')"><i class="ri-arrow-down-circle-line"></i> Hyrje Bankë</button>
-      <button class="btn-dalje" onclick="openModal('dalje')"><i class="ri-arrow-up-circle-line"></i> Dalje Bankë</button>`;
+    el.innerHTML = btn('btn-hyrje',H,'hyrje','cash','Hyrje Cash') + btn('btn-dalje',D,'dalje','cash','Dalje Cash')
+                 + btn('btn-hyrje',H,'hyrje','banka','Hyrje Bankë') + btn('btn-dalje',D,'dalje','banka','Dalje Bankë');
   }
 }
 
@@ -350,11 +358,13 @@ function acPershkrim(inputId, ddId, q){
 }
 
 /* ── Modal ───────────────────────────────────────────────────── */
-function openModal(lloji, id){
+function openModal(lloji, id, tab){
   const isH  = lloji === 'hyrje';
+  if(id){ const e0 = DB.arka.find(a=>a.id===id); modalTab = e0 && (e0.menyra||'dore')==='banke' ? 'banka' : 'cash'; }
+  else   { modalTab = tab || (activeTab==='banka' ? 'banka' : 'cash'); }
   const pfx  = isH ? 'fh' : 'fd';
   const col  = isH ? 'var(--green,#1a9e6e)' : 'var(--accent)';
-  const tabLabel = activeTab === 'cash' ? 'Cash' : 'Bankë';
+  const tabLabel = modalTab === 'cash' ? 'Cash' : 'Bankë';
   if(id){
     const x = DB.arka.find(a=>a.id===id); if(!x) return;
     editId = id; editLloji = lloji;
@@ -378,7 +388,7 @@ function openModal(lloji, id){
     document.getElementById(`${pfx}-kat`).value       = '';
   }
   // Show burimi selector only for Hyrje in Bankë tab
-  const showBurimi = isH && activeTab === 'banka';
+  const showBurimi = isH && modalTab === 'banka';
   document.getElementById('field-burimi').style.display = showBurimi ? '' : 'none';
   if(showBurimi){
     const saved = id ? (DB.arka.find(a=>a.id===id)?.burimi || 'cash') : 'cash';
@@ -404,10 +414,10 @@ function saveArka(lloji){
   const notes    = document.getElementById(`${pfx}-notes`).value.trim();
   const kategoria = document.getElementById(`${pfx}-kat`).value.trim();
   const menyra = editId
-    ? (DB.arka.find(a=>a.id===editId)?.menyra || (activeTab==='cash'?'dore':'banke'))
-    : (activeTab==='cash'?'dore':'banke');
+    ? (DB.arka.find(a=>a.id===editId)?.menyra || (modalTab==='cash'?'dore':'banke'))
+    : (modalTab==='cash'?'dore':'banke');
 
-  const burimi = (isH && activeTab==='banka') ? burimiVal : null;
+  const burimi = (isH && modalTab==='banka') ? burimiVal : null;
 
   let list = DB.arka;
   if(editId){
@@ -439,7 +449,7 @@ function dupArka(id){
   const isH   = lloji === 'hyrje';
   const pfx   = isH ? 'fh' : 'fd';
   const col   = isH ? 'var(--green,#1a9e6e)' : 'var(--accent)';
-  editId = null; editLloji = lloji;
+  editId = null; editLloji = lloji; modalTab = (x.menyra||'dore')==='banke' ? 'banka' : 'cash';
   document.getElementById(`modal-${lloji}-title`).innerHTML =
     `<i class="ri-file-copy-line"></i> Dubliko ${isH?'Hyrjen':'Daljen'}`;
   document.getElementById(`${pfx}-pershkrim`).value = x.pershkrim||'';
@@ -533,6 +543,7 @@ function buildBankaList(){
       _id:       x.id,
       _source:   'arka',
       lloji:     x.lloji,
+      burimi:    x.burimi,
       pershkrim: x.pershkrim||'',
       kategoria: x.kategoria||'',
       data:      x.data,
@@ -580,7 +591,13 @@ function buildBankaList(){
 function renderList(){
   const q = document.getElementById('search').value.toLowerCase();
 
-  let fullList = activeTab === 'cash' ? buildCashList() : buildBankaList();
+  const cashL  = buildCashList().map(x=>({...x,_tab:'cash'}));
+  const bankaL = buildBankaList().map(x=>({...x,_tab:'banka'}));
+  // 'all': show every real operation once — internal Cash↔Bankë transfer mirror rows are dropped
+  const isMirror = x => x._source==='transfer' || x._source==='transfer-from-cash';
+  let fullList = activeTab==='cash' ? cashL
+               : activeTab==='banka' ? bankaL
+               : cashL.concat(bankaL).filter(x=>!isMirror(x));
 
   // Rebuild category dropdown from current full list
   const katSel = document.getElementById('katFlt');
@@ -620,12 +637,28 @@ function renderList(){
   // Transfers (Cash→Bankë): count only as Dalje in Cash (no hyrje counterpart)
   const transferDalje  = list.filter(x=>x._source==='transfer').reduce((s,x)=>s+x.shuma,0);
   const incomingCash = list.filter(x=>x._source==='transfer-from-cash').reduce((s,x)=>s+x.shuma,0);
-  const allHyrje = activeTab==='cash' ? manualHyrje + passThrough : manualHyrje + incomingCash;
-  const allDalje = manualDalje + passThrough + transferDalje;
+  let allHyrje = activeTab==='cash' ? manualHyrje + passThrough : manualHyrje + incomingCash;
+  let allDalje = manualDalje + passThrough + transferDalje;
+  if(activeTab === 'all'){
+    // internal Cash↔Bankë transfers net to zero overall; blerje/shpenzime dorë are pass-through (in+out), bankë only out
+    const sum = a => a.reduce((s,x)=>s+x.shuma,0);
+    const internal = x => x._source==='arka' &&
+      ((x._tab==='banka' && x.lloji==='hyrje' && x.burimi==='cash') || (x._tab==='cash' && x.lloji==='dalje' && x.kategoria==='Bankë'));
+    allHyrje = sum(list.filter(x=>x._source==='arka' && x.lloji==='hyrje' && !internal(x)))
+             + sum(list.filter(x=>(x._source==='blerje'||x._source==='shpenzim') && x._tab==='cash'));
+    allDalje = sum(list.filter(x=>x._source==='arka' && x.lloji==='dalje' && !internal(x)))
+             + sum(list.filter(x=>x._source==='blerje'||x._source==='shpenzim'));
+  }
   const balanca  = allHyrje - allDalje;
 
   let statsHtml;
-  if(activeTab === 'cash'){
+  if(activeTab === 'all'){
+    statsHtml = `
+      <div class="period-card"><div class="pc-header"><div class="pc-icon ${balanca>=0?'green':'red'}"><i class="ri-safe-line"></i></div><span class="pc-label">Balanca Arka</span></div><div class="pc-val ${balanca>=0?'':'red'}">${fmtL(balanca)}</div></div>
+      <div class="period-card"><div class="pc-header"><div class="pc-icon green"><i class="ri-arrow-down-circle-line"></i></div><span class="pc-label">Hyrje Arka</span></div><div class="pc-val" style="color:#1a9e6e">${fmtL(allHyrje)}</div></div>
+      <div class="period-card"><div class="pc-header"><div class="pc-icon red"><i class="ri-arrow-up-circle-line"></i></div><span class="pc-label">Dalje Arka</span></div><div class="pc-val red">${fmtL(allDalje)}</div></div>
+      <div class="period-card"><div class="pc-header"><div class="pc-icon blue"><i class="ri-list-check"></i></div><span class="pc-label">Nr. Veprimeve</span></div><div class="pc-val">${fullList.length}</div></div>`;
+  } else if(activeTab === 'cash'){
     const arkaDalje = fullList.filter(x=>x.lloji==='dalje'&&x._source==='arka').reduce((s,x)=>s+x.shuma,0);
     const bDalje    = fullList.filter(x=>x._source==='blerje').reduce((s,x)=>s+x.shuma,0);
     const shDalje   = fullList.filter(x=>x._source==='shpenzim').reduce((s,x)=>s+x.shuma,0);
@@ -646,7 +679,7 @@ function renderList(){
 
   const wrap = document.getElementById('list-wrap');
   if(!list.length){
-    const emptyMsg = activeTab==='cash'
+    const emptyMsg = activeTab==='all' ? 'Nuk ka veprime në arkë.' : activeTab==='cash'
       ? 'Nuk ka veprime Cash.<br>Shtyp <strong>Hyrje Cash</strong> ose <strong>Dalje Cash</strong>, ose regjistro blerje/shpenzime me mënyrën <em>Në Dorë</em>.'
       : 'Nuk ka veprime bankare.<br>Shtyp <strong>Hyrje Bankë</strong> ose <strong>Dalje Bankë</strong>.';
     wrap.innerHTML = `<div class="empty"><i class="ri-safe-line"></i>${emptyMsg}</div>`;
@@ -718,7 +751,7 @@ function renderList(){
       </td>
       <td>${x.data?fmtDate(x.data):'—'}</td>
       <td class="td-amt" style="color:${amtColor};">${amtSign}${fmtL(x.shuma)}</td>
-      <td>${badgeHtml}${statusiHtml}</td>
+      <td>${badgeHtml}${statusiHtml}${activeTab==='all' ? `<span class="badge badge-menyra" style="margin-left:4px">${x._tab==='cash'?'<i class="ri-hand-coin-line"></i> Cash':'<i class="ri-bank-line"></i> Bankë'}</span>` : ''}</td>
       <td onclick="event.stopPropagation()">
         <div style="display:flex;gap:6px;justify-content:flex-end;">
           ${actionsHtml}
@@ -732,7 +765,7 @@ function renderList(){
     return;
   }
 
-  wrap.innerHTML = `<div style="background:#fef9c3;padding:8px 16px;font-size:12px;font-weight:700;border-bottom:1px solid #fde68a">🐛 DEBUG: list=${list.length} rows_chars=${rows.length} first=${list[0]?list[0]._source+'/'+list[0].pershkrim:'none'}</div><table>
+  wrap.innerHTML = `<table>
     <thead><tr>
       <th class="th-sort" onclick="setSort('emertimi')">Përshkrimi ${si('emertimi')}</th>
       <th class="th-sort" onclick="setSort('data')">Data ${si('data')}</th>
@@ -820,8 +853,9 @@ function closeDetail(){ document.getElementById('modal-detail-bd').classList.rem
 
 DP.onchange = renderList;
 
-const initTab = location.hash === '#banka' ? 'banka' : 'cash';
-setTab(initTab);
+function tabFromHash(){ const h=location.hash.replace('#',''); return (h==='cash'||h==='banka') ? h : 'all'; }
+window.addEventListener('hashchange', ()=>{ const t=tabFromHash(); if(t!==activeTab) setTab(t); });
+setTab(tabFromHash());
 
 document.addEventListener('click', e=>{
   ['ac-hyrje-dd','ac-dalje-dd'].forEach(id=>{
@@ -857,6 +891,7 @@ document.addEventListener('click', e=>{
   background:none;color:var(--muted);transition:all .15s;
 }
 .arka-tab.active-cash  { background:#fff;color:#2563eb;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.arka-tab.active-all   { background:#fff;color:var(--accent);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08); }
 .arka-tab.active-banka { background:#fff;color:#1a9e6e;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08); }
 .tf-btn {
   padding:7px 14px;border-radius:7px;border:0.5px solid var(--border);

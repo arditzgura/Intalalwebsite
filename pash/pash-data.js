@@ -5,17 +5,25 @@
 const MONTHS_SQ = ['Janar','Shkurt','Mars','Prill','Maj','Qershor',
                    'Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 
+/* Write to localStorage; warn the user if the browser refuses (quota/private mode) */
+function _save(key,v){
+  try{ localStorage.setItem(key,JSON.stringify(v)); }
+  catch(e){ console.error('Ruajtja dështoi',key,e); if(typeof toast==='function') toast('⚠ Të dhënat NUK u ruajtën: '+e.message); else alert('Të dhënat NUK u ruajtën: '+e.message); }
+}
+/* Ask the browser to keep this site's data permanently (not evicted under storage pressure) */
+if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(()=>{}); }
+
 const DB = {
   get furnitoret(){ return JSON.parse(localStorage.getItem('pash_furnitoret')||'[]') },
-  set furnitoret(v){ localStorage.setItem('pash_furnitoret',JSON.stringify(v)) },
+  set furnitoret(v){ _save('pash_furnitoret',v) },
   get zerat(){ return JSON.parse(localStorage.getItem('pash_zerat')||'[]') },
-  set zerat(v){ localStorage.setItem('pash_zerat',JSON.stringify(v)) },
+  set zerat(v){ _save('pash_zerat',v) },
   get blerjet(){ return JSON.parse(localStorage.getItem('pash_blerjet')||'[]') },
-  set blerjet(v){ localStorage.setItem('pash_blerjet',JSON.stringify(v)) },
+  set blerjet(v){ _save('pash_blerjet',v) },
   get shpenzime(){ return JSON.parse(localStorage.getItem('pash_shpenzime')||'[]') },
-  set shpenzime(v){ localStorage.setItem('pash_shpenzime',JSON.stringify(v)) },
+  set shpenzime(v){ _save('pash_shpenzime',v) },
   get arka(){ return JSON.parse(localStorage.getItem('pash_arka')||'[]') },
-  set arka(v){ localStorage.setItem('pash_arka',JSON.stringify(v)) },
+  set arka(v){ _save('pash_arka',v) },
 };
 
 function genId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6) }
