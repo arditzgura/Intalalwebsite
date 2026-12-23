@@ -286,6 +286,7 @@ const TimeFilter = {
   sync(){
     const seg=this.seg();
     document.querySelectorAll('.tf-seg button').forEach(b=>b.classList.toggle('active',b.dataset.seg===seg));
+    FilterReset.sync();
   },
   mount(){
     if(typeof renderList!=='function') return;
@@ -320,7 +321,67 @@ const TimeFilter = {
       toggle.call(this);
     };
     this.sync();
+    FilterReset.mount();
+  }
+};
+
+/* ── X at the end of the toolbar: shown when any filter is active, resets them all ── */
+const FilterReset = {
+  btn:null, bar:null,
+  fields(){ return [...this.bar.querySelectorAll('input.search-input,select')]; },
+  active(){
+    return !!DP.selected
+      || (typeof typeFlt!=='undefined' && !!typeFlt)
+      || this.fields().some(el=>el.value!=='');
+  },
+  sync(){ if(this.btn) this.btn.style.display=this.active()?'inline-flex':'none'; },
+  reset(){
+    this.fields().forEach(el=>{ el.value=''; });
+    if(typeof setTypeFlt==='function') setTypeFlt('');
+    DP.year=new Date().getFullYear(); DP.month=new Date().getMonth(); DP.mode='day';
+    DP.clear();   /* re-renders the list */
+    this.sync();
+  },
+  mount(){
+    const search=document.getElementById('search');
+    if(!search) return;
+    this.bar=search.closest('.search-wrap').parentNode;
+    const b=document.createElement('button');
+    b.type='button'; b.className='tf-reset'; b.title='Pastro filtrat';
+    b.setAttribute('aria-label','Pastro filtrat');
+    b.innerHTML='<i class="ri-close-line"></i>';
+    b.onclick=()=>this.reset();
+    this.bar.appendChild(b); this.btn=b;
+    ['input','change','click','hashchange'].forEach(ev=>
+      window.addEventListener(ev,()=>setTimeout(()=>this.sync(),0)));
+    this.sync();
   }
 };
 /* Paneli has its own period filter */
 document.addEventListener('DOMContentLoaded',()=>{ if(!document.getElementById('pt-all')) TimeFilter.mount(); });
+
+/* ── Word search: every typed word must appear somewhere, in any order, ignoring ë/ç accents ── */
+function searchNorm(s){
+  return Array.from(String(s??''),c=>c.normalize('NFD')[0].toLowerCase()).join('');
+}
+function searchWords(q){ return searchNorm(q).split(/\s+/).filter(Boolean); }
+function searchMatch(q,...fields){
+  const text=searchNorm(fields.join(' '));
+  return searchWords(q).every(w=>text.includes(w));
+}
+/* escaped text with each searched word highlighted */
+function hlSearch(text,q){
+  text=String(text??'');
+  const norm=searchNorm(text), hit=new Array(text.length).fill(false);
+  searchWords(q).forEach(w=>{
+    for(let i=norm.indexOf(w);i>=0;i=norm.indexOf(w,i+1)) hit.fill(true,i,i+w.length);
+  });
+  let out='', i=0;
+  while(i<text.length){
+    let j=i; while(j<text.length&&hit[j]===hit[i]) j++;
+    const part=esc(text.slice(i,j));
+    out+=hit[i]?'<mark>'+part+'</mark>':part;
+    i=j;
+  }
+  return out;
+}

@@ -278,12 +278,6 @@ function katColor(k){
   return k ? KAT_PALETTE[h%KAT_PALETTE.length] : '#888';
 }
 
-function hlSearch(text,q){
-  if(!q) return esc(text);
-  const i=text.toLowerCase().indexOf(q.toLowerCase());
-  if(i<0) return esc(text);
-  return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
-}
 
 /* ── Autocomplete: kategoria ─────────────────────────────────── */
 function onKatInput(q){
@@ -425,7 +419,7 @@ function renderList(){
     if(status&&(x.statusi||'paguar')!==status) return false;
     if(menyra&&(x.menyra_pages||'dore')!==menyra) return false;
     if(!DP.matches(x.data)) return false;
-    if(q&&!(x.pershkrim||'').toLowerCase().includes(q)&&!(x.kategoria||'').toLowerCase().includes(q)&&!String(x.shuma||0).includes(q)&&!(x.notes||'').toLowerCase().includes(q)) return false;
+    if(q&&!searchMatch(q,x.pershkrim||'',x.kategoria||'',x.shuma||0,x.notes||'')) return false;
     return true;
   });
   if(sortCol==='data')      list.sort((a,b)=>{const da=new Date(a.data||a.created||0),db=new Date(b.data||b.created||0);return sortDir==='asc'?da-db:db-da;});

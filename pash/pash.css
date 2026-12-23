@@ -536,3 +536,5 @@ thead th.th-amt{text-align:right}
 .tf-seg button+button{border-left:0.5px solid var(--border)}
 .tf-seg button.active{background:var(--text);color:#fff}
 .tf-seg+.dp-wrap .dp-trigger span{text-transform:uppercase;font-weight:700}
+.tf-reset{display:none;align-items:center;justify-content:center;width:34px;height:34px;flex:none;background:var(--white);border:0.5px solid var(--border);border-radius:7px;font-size:17px;color:var(--muted);cursor:pointer}
+.tf-reset:hover{color:#c0392b;border-color:#c0392b}

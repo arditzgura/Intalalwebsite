@@ -616,7 +616,7 @@ function renderList(){
       const srcLabel = x._source==='blerje'?'blerje':x._source==='shpenzim'?'shpenzim':x.lloji;
       const shumaStr = String(x.shuma||0);
       const katStr   = (x.kategoria||'').toLowerCase();
-      if(!x.pershkrim.toLowerCase().includes(q) && !shumaStr.includes(q) && !srcLabel.includes(q) && !(x.notes||'').toLowerCase().includes(q) && !katStr.includes(q)) return false;
+      if(!searchMatch(q,x.pershkrim||'',x.shuma||0,srcLabel,x.notes||'',katStr)) return false;
     }
     return true;
   });
