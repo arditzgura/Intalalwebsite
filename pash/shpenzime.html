@@ -436,7 +436,7 @@ function renderList(){
     <div class="period-card"><div class="pc-header"><div class="pc-icon green"><i class="ri-checkbox-circle-line"></i></div><span class="pc-label">E Paguar</span></div><div class="pc-val">${fmtL(paguar)}</div></div>
     <div class="period-card"><div class="pc-header"><div class="pc-icon orange"><i class="ri-time-line"></i></div><span class="pc-label">Pa Paguar</span></div><div class="pc-val ${papaguar>0?'red':''}">${fmtL(papaguar)}</div></div>
     <div class="period-card"><div class="pc-header"><div class="pc-icon blue"><i class="ri-price-tag-3-line"></i></div><span class="pc-label">Kategoria Kryesore</span></div><div class="pc-val" style="font-size:14px">${topCat?esc(topCat[0]):'—'}</div></div>`;
-  document.getElementById('list-total').textContent=`${list.length} rekorde · ${fmtL(total)}`;
+  document.getElementById('list-total').textContent=`${list.length} rekorde`;
 
   const wrap=document.getElementById('list-wrap');
   if(!list.length){

@@ -853,7 +853,7 @@ function renderList(){
     <div class="period-card"><div class="pc-header"><div class="pc-icon green"><i class="ri-checkbox-circle-line"></i></div><span class="pc-label">E Paguar</span></div><div class="pc-val">${fmtL(totalPaguar)}</div></div>
     <div class="period-card"><div class="pc-header"><div class="pc-icon orange"><i class="ri-time-line"></i></div><span class="pc-label">Pa Paguar</span></div><div class="pc-val ${totalPapaguar>0?'red':''}">${fmtL(totalPapaguar)}</div></div>
     <div class="period-card"><div class="pc-header"><div class="pc-icon red"><i class="ri-user-2-line"></i></div><span class="pc-label">Furnitorë</span></div><div class="pc-val">${furnCnt}</div></div>`;
-  document.getElementById('list-total').textContent=`${list.length} rekorde · ${fmtL(total)}`;
+  document.getElementById('list-total').textContent=`${list.length} rekorde`;
 
   const wrap=document.getElementById('list-wrap');
   if(!list.length){

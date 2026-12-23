@@ -675,7 +675,7 @@ function renderList(){
       <div class="period-card"><div class="pc-header"><div class="pc-icon blue"><i class="ri-list-check"></i></div><span class="pc-label">Nr. Veprimeve</span></div><div class="pc-val">${fullList.length}</div></div>`;
   }
   document.getElementById('stats-strip').innerHTML = statsHtml;
-  document.getElementById('list-total').textContent = `${list.length} rekorde · Balanca: ${fmtL(balanca)}`;
+  document.getElementById('list-total').textContent = `${list.length} rekorde`;
 
   const wrap = document.getElementById('list-wrap');
   if(!list.length){
