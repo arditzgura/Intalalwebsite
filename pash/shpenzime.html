@@ -490,7 +490,7 @@ function renderList(){
     <thead><tr>
       <th class="th-sort" onclick="setSort('emertimi')">Emërtimi / Kategoria ${si('emertimi')}</th>
       <th class="th-sort" onclick="setSort('data')">Data ${si('data')}</th>
-      <th class="th-sort" onclick="setSort('shuma')">Totali ${si('shuma')}</th>
+      <th class="th-sort th-amt" onclick="setSort('shuma')">Totali ${si('shuma')}</th>
       <th>Statusi</th>
       <th>Mënyra</th>
       <th></th>
@@ -554,7 +554,7 @@ function openView(id){
     <table style="width:100%">
       <thead><tr>
         <th style="text-align:left;padding:8px 10px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border)">Emërtimi / Data</th>
-        <th style="text-align:left;padding:8px 10px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border)">Shuma</th>
+        <th style="text-align:right;padding:8px 10px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border)">Shuma</th>
         <th style="text-align:left;padding:8px 10px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border)">Statusi</th>
         <th style="text-align:left;padding:8px 10px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--border)">Mënyra</th>
         <th style="border-bottom:1px solid var(--border)"></th>

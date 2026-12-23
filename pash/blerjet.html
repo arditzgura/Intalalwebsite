@@ -741,7 +741,7 @@ function openView(id){
       <thead><tr>
         <th style="width:40px">Nr.</th>
         <th>Data / Zërat</th>
-        <th>Totali</th>
+        <th class="th-amt">Totali</th>
         <th>Statusi</th>
         <th></th>
       </tr></thead>
@@ -758,7 +758,7 @@ function openSingle(id){
   const itemRows=(b.items||[]).map(it=>`<tr>
     <td>${esc(it.zeri_emri||'—')}</td><td>${esc(it.kategoria||'—')}</td>
     <td>${it.sasia||'—'} ${it.njesia||''}</td>
-    <td>${it.cmimi?fmtL(it.cmimi):'—'}</td>
+    <td class="td-amt" style="font-weight:400">${it.cmimi?fmtL(it.cmimi):'—'}</td>
     <td style="font-weight:700;text-align:right">${fmtL(it.totali)}</td>
   </tr>`).join('');
   document.getElementById('view-title').textContent=`Blerja #${b.nr}`;
@@ -770,7 +770,7 @@ function openSingle(id){
       <div><div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600">MËNYRA</div><span class="badge badge-menyra" style="margin-top:2px;display:inline-flex">${(b.menyra_pages||'dore')==='banke'?'<i class="ri-bank-line"></i> Me Bankë':'<i class="ri-hand-coin-line"></i> Në Dorë'}</span></div>
     </div>
     <table class="items-table" style="margin-bottom:12px;">
-      <thead><tr><th>Zëri</th><th>Kategoria</th><th>Sasia</th><th>Çmimi</th><th style="text-align:right">Totali</th></tr></thead>
+      <thead><tr><th>Zëri</th><th>Kategoria</th><th>Sasia</th><th class="th-amt">Çmimi</th><th class="th-amt">Totali</th></tr></thead>
       <tbody>${itemRows}</tbody>
     </table>
     <div class="grand-total"><span class="grand-total-lbl">TOTALI</span><span class="grand-total-val">${fmtL(b.totali)}</span></div>
@@ -895,7 +895,7 @@ function renderList(){
       <th>Nr.</th>
       <th class="th-sort" onclick="setSort('furnitor')">Furnitori / Kategoria ${si('furnitor')}</th>
       <th class="th-sort" onclick="setSort('data')">Data ${si('data')}</th>
-      <th class="th-sort" onclick="setSort('totali')">Totali ${si('totali')}</th>
+      <th class="th-sort th-amt" onclick="setSort('totali')">Totali ${si('totali')}</th>
       <th>Statusi</th>
       <th></th>
     </tr></thead>

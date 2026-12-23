@@ -528,3 +528,6 @@ tbody td{padding:10px 16px;font-size:12.5px;vertical-align:middle}
 a.nav-group-lbl{text-decoration:none;cursor:pointer;transition:color .15s}
 a.nav-group-lbl:hover{color:rgba(255,255,255,.7)}
 a.nav-group-lbl.active{color:#fff}
+/* amounts align right */
+tbody td.td-amt{text-align:right;white-space:nowrap}
+thead th.th-amt{text-align:right}
