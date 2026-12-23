@@ -589,6 +589,7 @@ function buildBankaList(){
 
 /* ── Render ──────────────────────────────────────────────────── */
 function renderList(){
+  const nrs = new Map([...DB.arka,...DB.blerjet,...DB.shpenzime].map(r=>[r.id,r.nr]));
   const q = document.getElementById('search').value.toLowerCase();
 
   const cashL  = buildCashList().map(x=>({...x,_tab:'cash'}));
@@ -616,7 +617,7 @@ function renderList(){
       const srcLabel = x._source==='blerje'?'blerje':x._source==='shpenzim'?'shpenzim':x.lloji;
       const shumaStr = String(x.shuma||0);
       const katStr   = (x.kategoria||'').toLowerCase();
-      if(!searchMatch(q,x.pershkrim||'',x.shuma||0,srcLabel,x.notes||'',katStr)) return false;
+      if(!searchMatch(q,nrs.get(x._id)||'',x.pershkrim||'',x.shuma||0,srcLabel,x.notes||'',katStr)) return false;
     }
     return true;
   });
@@ -737,6 +738,7 @@ function renderList(){
       : `onclick="openModal('${editLlojiFor}','${x._id}')" style="cursor:pointer;"`;
 
     return `<tr ${rowClick}>
+      <td class="td-nr">${nrs.get(x._id)||'—'}</td>
       <td>
         <div style="display:flex;align-items:center;gap:8px;">
           <div style="width:30px;height:30px;border-radius:7px;background:${iconBg};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -767,6 +769,7 @@ function renderList(){
 
   wrap.innerHTML = `<table>
     <thead><tr>
+      <th>Nr.</th>
       <th class="th-sort" onclick="setSort('emertimi')">Përshkrimi ${si('emertimi')}</th>
       <th class="th-sort" onclick="setSort('data')">Data ${si('data')}</th>
       <th class="th-sort th-amt" onclick="setSort('shuma')">Shuma ${si('shuma')}</th>

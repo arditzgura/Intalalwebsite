@@ -21,14 +21,14 @@ const DB = {
   get blerjet(){ return JSON.parse(localStorage.getItem('pash_blerjet')||'[]') },
   set blerjet(v){ _save('pash_blerjet',v) },
   get shpenzime(){ return JSON.parse(localStorage.getItem('pash_shpenzime')||'[]') },
-  set shpenzime(v){ _save('pash_shpenzime',v) },
+  set shpenzime(v){ _save('pash_shpenzime',withNr(v)) },
   get arka(){ return JSON.parse(localStorage.getItem('pash_arka')||'[]') },
-  set arka(v){ _save('pash_arka',v) },
+  set arka(v){ _save('pash_arka',withNr(v)) },
 };
 
 function genId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6) }
 
-function nextNr(list){ return list.length ? Math.max(...list.map(x=>x.nr||0))+1 : 1001 }
+function nextNr(list){ return list.length ? Math.max(...list.map(x=>x.nr||0))+1 : 1 }
 
 function fmtL(n){
   return new Intl.NumberFormat('sq-AL',{minimumFractionDigits:0,maximumFractionDigits:2}).format(n||0)+' L'
@@ -351,7 +351,9 @@ const FilterReset = {
     b.setAttribute('aria-label','Pastro filtrat');
     b.innerHTML='<i class="ri-close-line"></i>';
     b.onclick=()=>this.reset();
-    this.bar.appendChild(b); this.btn=b;
+    const dp=document.getElementById('dp-wrap');
+    if(dp) dp.after(b); else this.bar.appendChild(b);   /* next to the filters, before the record count */
+    this.btn=b;
     ['input','change','click','hashchange'].forEach(ev=>
       window.addEventListener(ev,()=>setTimeout(()=>this.sync(),0)));
     this.sync();
@@ -385,3 +387,30 @@ function hlSearch(text,q){
   }
   return out;
 }
+
+/* ── Live refresh: changes made in another tab/window (or before "Back") show without reload ── */
+function refreshViews(){
+  if(typeof renderList==='function') renderList();
+  if(typeof renderDashboard==='function') renderDashboard();
+}
+let _refreshTimer;
+function scheduleRefresh(){ clearTimeout(_refreshTimer); _refreshTimer=setTimeout(refreshViews,50); }
+window.addEventListener('storage',e=>{ if(e.key===null||e.key.startsWith('pash_')) scheduleRefresh(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) scheduleRefresh(); });
+
+/* ── Sequence number: permanent per record, so filtering/sorting never renumbers ── */
+function withNr(list){
+  const seen=new Set();
+  let max=Math.max(0,...list.map(x=>x.nr||0));
+  const missing=list.filter(x=>{ if(x.nr&&!seen.has(x.nr)){ seen.add(x.nr); return false; } return true; });
+  const when=x=>String(x.created||x.data||'');
+  missing.sort((a,b)=>when(a).localeCompare(when(b))).forEach(x=>{ x.nr=++max; });
+  return list;
+}
+/* number older records 1,2,3… (also converts the former 1001-based numbers) */
+['blerjet','shpenzime','arka'].forEach(k=>{
+  const l=DB[k];
+  const old=l.length && l.every(x=>!x.nr||x.nr>1000);
+  if(old) l.forEach(x=>{ delete x.nr; });
+  if(old || l.some(x=>!x.nr)) DB[k]=withNr(l);
+});

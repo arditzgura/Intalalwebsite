@@ -399,7 +399,7 @@ function saveShpenzim(){
     toast('Shpenzimi u shtua.');
   }
   DB.shpenzime=list;
-  closeModal(); renderStats(); renderList();
+  closeModal(); renderList();
 }
 
 /* ── List ────────────────────────────────────────────────────── */
@@ -419,7 +419,7 @@ function renderList(){
     if(status&&(x.statusi||'paguar')!==status) return false;
     if(menyra&&(x.menyra_pages||'dore')!==menyra) return false;
     if(!DP.matches(x.data)) return false;
-    if(q&&!searchMatch(q,x.pershkrim||'',x.kategoria||'',x.shuma||0,x.notes||'')) return false;
+    if(q&&!searchMatch(q,x.nr||'',x.pershkrim||'',x.kategoria||'',x.shuma||0,x.notes||'')) return false;
     return true;
   });
   if(sortCol==='data')      list.sort((a,b)=>{const da=new Date(a.data||a.created||0),db=new Date(b.data||b.created||0);return sortDir==='asc'?da-db:db-da;});
@@ -451,6 +451,7 @@ function renderList(){
     const icon=katIcon(x.kategoria);
     const st=x.statusi==='paguar'||!x.statusi;
     return `<tr>
+      <td class="td-nr" onclick="openSingle('${x.id}')" style="cursor:pointer;">${x.nr||'—'}</td>
       <td onclick="openView('${x.id}')" style="cursor:pointer;">
         <div style="display:flex;align-items:center;gap:8px;">
           <div style="width:30px;height:30px;border-radius:7px;background:${color}18;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -482,6 +483,7 @@ function renderList(){
 
   wrap.innerHTML=`<table>
     <thead><tr>
+      <th>Nr.</th>
       <th class="th-sort" onclick="setSort('emertimi')">Emërtimi / Kategoria ${si('emertimi')}</th>
       <th class="th-sort" onclick="setSort('data')">Data ${si('data')}</th>
       <th class="th-sort th-amt" onclick="setSort('shuma')">Totali ${si('shuma')}</th>
@@ -601,7 +603,7 @@ function askDel(id){ deleteId=id; document.getElementById('conf-bd').classList.a
 function closeConf(){ document.getElementById('conf-bd').classList.remove('open'); deleteId=null; }
 function confirmDel(){
   DB.shpenzime=DB.shpenzime.filter(x=>x.id!==deleteId);
-  closeConf(); toast('Shpenzimi u fshi.'); renderStats(); renderList();
+  closeConf(); toast('Shpenzimi u fshi.'); renderList();
 }
 
 /* Close dropdowns on outside click */
