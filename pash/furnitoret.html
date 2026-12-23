@@ -185,13 +185,13 @@ function renderList(){
   }
 
   if(viewMode === 'grid'){
-    wrap.innerHTML = '<div class="list-grid">' + list.map(f => {
+    wrap.innerHTML = '<div class="list-grid">' + list.map((f,i) => {
       const total=f._total, paguar=f._paguar, papaguar=f._papaguar, nrBlerje=f._nr;
       return `<div class="list-card" onclick="openView('${f.id}')" style="cursor:pointer;">
         <div class="lc-top">
           <div class="lc-avatar">${initials(f.emri)}</div>
           <div>
-            <div class="lc-name">${esc(f.emri)}</div>
+            <div class="lc-name">${i+1}. ${esc(f.emri)}</div>
             <div class="lc-sub">${f.tel?'<i class="ri-phone-line"></i> '+esc(f.tel):''}${f.nipt?' · '+esc(f.nipt):''}</div>
           </div>
         </div>
@@ -206,9 +206,10 @@ function renderList(){
   }
 
   /* ── Row / table view ─────────────────────────────────────── */
-  const rows = list.map(f => {
+  const rows = list.map((f,i) => {
     const {_total:total, _paguar:paguar, _papaguar:papaguar, _nr:nrBlerje} = f;
     return `<tr class="rt-row">
+      <td class="td-nr">${i+1}</td>
       <td class="rt-name-cell" onclick="openView('${f.id}')" title="Shiko historinë" style="cursor:pointer;">
         <div class="rt-avatar">${initials(f.emri)}</div>
         <div>
@@ -230,6 +231,7 @@ function renderList(){
   wrap.innerHTML = `<table class="rt-table">
     <thead>
       <tr>
+        <th style="width:44px">Nr.</th>
         <th class="rt-th-name th-sort" onclick="setSort('emri')">Furnitori ${si('emri')}</th>
         <th class="rt-th-num th-sort" onclick="setSort('total')">Blerje Totale ${si('total')}</th>
         <th class="rt-th-num th-sort" onclick="setSort('papaguar')">Pa Paguar ${si('papaguar')}</th>

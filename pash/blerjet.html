@@ -860,13 +860,13 @@ function renderList(){
     wrap.innerHTML='<div class="empty"><i class="ri-shopping-bag-line"></i>Nuk ka blerje.<br>Shtyp <strong>Blerje e Re</strong> për të filluar.</div>';
     return;
   }
-  const rows=list.map(b=>{
+  const rows=list.map((b,i)=>{
     const f=furnitoret.find(x=>x.id===b.furnitori_id);
     const fname=f?f.emri:(b.furnitor_emri||'—');
     const st=b.statusi==='paguar';
     const cats=[...new Set((b.items||[]).map(i=>i.kategoria).filter(Boolean))].join(', ');
     return `<tr>
-      <td class="td-nr" onclick="openSingle('${b.id}')" style="cursor:pointer;">${b.nr||'—'}</td>
+      <td class="td-nr" onclick="openSingle('${b.id}')" style="cursor:pointer;">${i+1}</td>
       <td onclick="openView('${b.id}')" style="cursor:pointer;"><div class="td-name">${esc(fname)}</div><div class="td-sub">${cats||'—'}</div></td>
       <td onclick="openSingle('${b.id}')" style="cursor:pointer;">${b.data?fmtDate(b.data):'—'}</td>
       <td class="td-amt" style="color:var(--accent);cursor:pointer;" onclick="openSingle('${b.id}')">${fmtL(b.totali)}</td>

@@ -589,7 +589,6 @@ function buildBankaList(){
 
 /* ── Render ──────────────────────────────────────────────────── */
 function renderList(){
-  const nrs = new Map([...DB.arka,...DB.blerjet,...DB.shpenzime].map(r=>[r.id,r.nr]));
   const q = document.getElementById('search').value.toLowerCase();
 
   const cashL  = buildCashList().map(x=>({...x,_tab:'cash'}));
@@ -617,7 +616,7 @@ function renderList(){
       const srcLabel = x._source==='blerje'?'blerje':x._source==='shpenzim'?'shpenzim':x.lloji;
       const shumaStr = String(x.shuma||0);
       const katStr   = (x.kategoria||'').toLowerCase();
-      if(!searchMatch(q,nrs.get(x._id)||'',x.pershkrim||'',x.shuma||0,srcLabel,x.notes||'',katStr)) return false;
+      if(!searchMatch(q,x.pershkrim||'',x.shuma||0,srcLabel,x.notes||'',katStr)) return false;
     }
     return true;
   });
@@ -693,7 +692,7 @@ function renderList(){
 
   let rows;
   try {
-  rows = list.map(x=>{
+  rows = list.map((x,i)=>{
     const isH      = x.lloji === 'hyrje';
     const isAuto   = x._source === 'blerje' || x._source === 'shpenzim' || x._source === 'transfer-from-cash';
     const iconCls  = isH ? 'ri-arrow-down-circle-line' : 'ri-arrow-up-circle-line';
@@ -738,7 +737,7 @@ function renderList(){
       : `onclick="openModal('${editLlojiFor}','${x._id}')" style="cursor:pointer;"`;
 
     return `<tr ${rowClick}>
-      <td class="td-nr">${nrs.get(x._id)||'—'}</td>
+      <td class="td-nr">${i+1}</td>
       <td>
         <div style="display:flex;align-items:center;gap:8px;">
           <div style="width:30px;height:30px;border-radius:7px;background:${iconBg};display:flex;align-items:center;justify-content:center;flex-shrink:0;">

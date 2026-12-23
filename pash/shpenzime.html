@@ -419,7 +419,7 @@ function renderList(){
     if(status&&(x.statusi||'paguar')!==status) return false;
     if(menyra&&(x.menyra_pages||'dore')!==menyra) return false;
     if(!DP.matches(x.data)) return false;
-    if(q&&!searchMatch(q,x.nr||'',x.pershkrim||'',x.kategoria||'',x.shuma||0,x.notes||'')) return false;
+    if(q&&!searchMatch(q,x.pershkrim||'',x.kategoria||'',x.shuma||0,x.notes||'')) return false;
     return true;
   });
   if(sortCol==='data')      list.sort((a,b)=>{const da=new Date(a.data||a.created||0),db=new Date(b.data||b.created||0);return sortDir==='asc'?da-db:db-da;});
@@ -446,12 +446,12 @@ function renderList(){
 
   const si=(col)=>sortCol===col?`<span class="sort-arrow">${sortDir==='asc'?'↑':'↓'}</span>`:'<span class="sort-arrow muted">↕</span>';
 
-  const rows=list.map(x=>{
+  const rows=list.map((x,i)=>{
     const color=katColor(x.kategoria);
     const icon=katIcon(x.kategoria);
     const st=x.statusi==='paguar'||!x.statusi;
     return `<tr>
-      <td class="td-nr" onclick="openSingle('${x.id}')" style="cursor:pointer;">${x.nr||'—'}</td>
+      <td class="td-nr" onclick="openSingle('${x.id}')" style="cursor:pointer;">${i+1}</td>
       <td onclick="openView('${x.id}')" style="cursor:pointer;">
         <div style="display:flex;align-items:center;gap:8px;">
           <div style="width:30px;height:30px;border-radius:7px;background:${color}18;display:flex;align-items:center;justify-content:center;flex-shrink:0;">

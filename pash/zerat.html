@@ -194,7 +194,7 @@ function renderList(){
   }
 
   if(viewMode === 'grid'){
-    wrap.innerHTML = '<div class="list-grid">' + list.map(z => {
+    wrap.innerHTML = '<div class="list-grid">' + list.map((z,i) => {
       const total=z._total, nrBlerje=z._nr;
       const icon    = KAT_ICON[z.kategoria]  || 'ri-price-tag-3-line';
       const color   = KAT_COLOR[z.kategoria] || 'var(--muted)';
@@ -203,7 +203,7 @@ function renderList(){
         <div class="lc-top">
           <div class="lc-avatar" style="background:${dim};color:${color}"><i class="${icon}"></i></div>
           <div>
-            <div class="lc-name">${esc(z.emri)}</div>
+            <div class="lc-name">${i+1}. ${esc(z.emri)}</div>
             <div class="lc-sub">${esc(z.kategoria||'—')} · ${esc(z.njesia||'cope')}</div>
           </div>
         </div>
@@ -218,7 +218,7 @@ function renderList(){
   }
 
   /* ── Row / table view ─────────────────────────────────────── */
-  const rows = list.map(z => {
+  const rows = list.map((z,i) => {
     const total=z._total, nrBlerje=z._nr;
     const icon     = KAT_ICON[z.kategoria]  || 'ri-price-tag-3-line';
     const color    = KAT_COLOR[z.kategoria] || 'var(--muted)';
@@ -226,6 +226,7 @@ function renderList(){
     const badgeCls = KAT_BADGE[z.kategoria] || '';
     const furn     = z.furnitori_id ? DB.furnitoret.find(f => f.id===z.furnitori_id) : null;
     return `<tr class="rt-row">
+      <td class="td-nr">${i+1}</td>
       <td class="rt-name-cell" onclick="openModal('${z.id}')" title="Edito">
         <div class="rt-avatar" style="background:${dim};color:${color}"><i class="${icon}"></i></div>
         <div>
@@ -248,6 +249,7 @@ function renderList(){
   wrap.innerHTML = `<table class="rt-table">
     <thead>
       <tr>
+        <th style="width:44px">Nr.</th>
         <th class="rt-th-name th-sort" onclick="setSort('emri')">Zëri ${si('emri')}</th>
         <th class="rt-th-num th-sort" onclick="setSort('kat')">Kategoria ${si('kat')}</th>
         <th class="rt-th-num">Njësia</th>
