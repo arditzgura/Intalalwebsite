@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,331 +123,331 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/stinore/" class="cat-sublink active">Të gjitha</a><a href="/artikujt/stinore/vere/" class="cat-sublink">Verë</a><a href="/artikujt/stinore/dimer/" class="cat-sublink">Dimër</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/fustane-500/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715928/mwcgbheqq0yqylv7mjib.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715928/mwcgbheqq0yqylv7mjib.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715929/zxnb3k4iyixpzxqdwxgv.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715930/mqaomoxw1lapo9gqruea.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715930/mqaomoxw1lapo9gqruea.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715931/q1pqveloaf4wyogsgwov.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715931/g8ivdasjhorolzbvdugi.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715931/g8ivdasjhorolzbvdugi.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715933/ke53adw0sch0ueypi9y8.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715933/az2gv8afwvbhbuq3dbdw.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715933/az2gv8afwvbhbuq3dbdw.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715935/n3onbtgqzfx2c9fnjnbh.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-4/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715935/wynw2vpigpq7dvfh1qkf.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715935/wynw2vpigpq7dvfh1qkf.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715936/rhxnxoxostszirropxyj.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-5/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715951/abaz3jtsxt5shelunxy8.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715951/abaz3jtsxt5shelunxy8.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715952/hgggpwxldaipsipxmigd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-6/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715953/qvpezaqwfga99st0pym1.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715953/qvpezaqwfga99st0pym1.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715953/pfjxshckm04ewxemdlov.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-7/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715954/inolpgusts4dx74stnth.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715954/inolpgusts4dx74stnth.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715955/dr06ivytqxidy56cg4z4.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-8/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715956/oaz96zyndbfmtjh0gyw6.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715956/oaz96zyndbfmtjh0gyw6.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715957/r9f6dzeoqkcknwmi6sbb.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-9/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715957/b50vagvjueemapgsszih.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715957/b50vagvjueemapgsszih.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715958/xouzh9ia0pixzrobyigr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-10/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715959/g4hjsh5nm50depwxwepa.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715959/g4hjsh5nm50depwxwepa.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715960/rqzlhobuosps6xcfnpx2.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-lule-501/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715960/vzdqobsg1vrxnu3e9yce.webp" alt="Pizhame PYJAMAS lule, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715960/vzdqobsg1vrxnu3e9yce.webp" alt="Pizhame PYJAMAS lule, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715961/ih9zh7dlrr2xszlm6bxz.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS lule</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-vija-501/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715964/ejle6l5nbmbuia9plxuz.webp" alt="Pizhame PYJAMAS vija, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715964/ejle6l5nbmbuia9plxuz.webp" alt="Pizhame PYJAMAS vija, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715965/eoir2771u75gv5hoj9uv.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS vija</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-vija-501-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715967/wlapc3py77bkejsbt61j.webp" alt="Pizhame PYJAMAS vija, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715967/wlapc3py77bkejsbt61j.webp" alt="Pizhame PYJAMAS vija, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715968/eko1rozfpccz4hbuy4cj.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS vija</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-zemra-501/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715970/y1gvjzcjchee1mnncbjb.webp" alt="Pizhame PYJAMAS zemra, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715970/y1gvjzcjchee1mnncbjb.webp" alt="Pizhame PYJAMAS zemra, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715971/cb03mg773matkdsxaeeq.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS zemra</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-arusha-501/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715973/s7unhtluq0kzpkklmau0.webp" alt="Pizhame PYJAMAS arusha, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715973/s7unhtluq0kzpkklmau0.webp" alt="Pizhame PYJAMAS arusha, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715974/zmsdjoipktrifbspbfdm.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS arusha</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-fiongo-501/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715977/obrchvoupvzod0a0h2fz.webp" alt="Pizhame PYJAMAS fiongo, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715977/obrchvoupvzod0a0h2fz.webp" alt="Pizhame PYJAMAS fiongo, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715977/xcdving1bpklvnvvotll.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS fiongo</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-pyjamas-qershi-501/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715980/a98nqxtjzwmmmbwahdrt.webp" alt="Pizhame PYJAMAS qershi, Pambuk 50%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715980/a98nqxtjzwmmmbwahdrt.webp" alt="Pizhame PYJAMAS qershi, Pambuk 50%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715981/x4xr4eemxjihypac9bs9.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame PYJAMAS qershi</div>
           <div class="art-card-code">Art. 501</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716009/g9agxkxeaqsnwpnbjflq.webp" alt="Kemisha nate, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716009/g9agxkxeaqsnwpnbjflq.webp" alt="Kemisha nate, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716010/j6sroy7xkym86wkzyal2.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716011/hlpsocmv346wfs13r6ka.webp" alt="Kemisha nate, Pambuk 90%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716011/hlpsocmv346wfs13r6ka.webp" alt="Kemisha nate, Pambuk 90%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716012/uveurc0vd554qqy3wu8w.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716015/nlgxoizqszmhg6nw86pe.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716015/nlgxoizqszmhg6nw86pe.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716016/sumr5qypbb67zyxtm9lz.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716018/u00ccqarqhqxll7nu4i6.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716018/u00ccqarqhqxll7nu4i6.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716019/to8dowvlnvp5j3yl49yj.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-4/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716021/rgatcyjtbu740iqf55pl.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716021/rgatcyjtbu740iqf55pl.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716022/vjailvr65j9ink8zy0ei.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-5/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716024/natkjhqxrtheqd2sogas.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716024/natkjhqxrtheqd2sogas.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716025/jffnrruyn5wdtvtnz5ib.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-6/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716026/wk4phri3s7enj9ieg1lu.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716026/wk4phri3s7enj9ieg1lu.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716027/qxhbci4gc6l3daixikxo.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-7/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716029/m3fdsnvx0ub8516qqogx.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716029/m3fdsnvx0ub8516qqogx.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716030/ljug9dejtkalavnml0an.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-nate-490-8/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716033/u4jmbk4hldtdhn2iwtsr.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716033/u4jmbk4hldtdhn2iwtsr.webp" alt="Kemisha nate, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716034/hghl3h7ujcdplqd5eqqm.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha nate</div>
           <div class="art-card-code">Art. 490</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716035/l1rv4tplkgjchbb553hp.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716035/l1rv4tplkgjchbb553hp.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716036/w9e3cdw0s02ffmdewjzn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716087/nhnhophcetlp9hy5xcmy.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716087/nhnhophcetlp9hy5xcmy.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716089/jfegqo7l6ifbee7cquhi.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716090/yyypfg5bgfpbeffum69s.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716090/yyypfg5bgfpbeffum69s.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716091/smjcs33maxj7aufhem7n.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716091/envaekcbdsm7usb6zyr5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716091/envaekcbdsm7usb6zyr5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716092/d6xzu2fuqbsa1jcrpzrw.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716093/gtf4nr9lc1xxlc0aayv5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716093/gtf4nr9lc1xxlc0aayv5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716094/gjtp3kchiftqloprgb2d.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
-      </a></div></div><div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/benevrek-crz-331-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600378/hzktobnbqu9m39e1grhy.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+      </a><a class="art-card" href="/artikull/benevrek-crz-331-e-bardhe/">
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600378/hzktobnbqu9m39e1grhy.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600378/wkwkpsyr1xei2m5eapnu.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek CRZ</div>
           <div class="art-card-code">Art. 331</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-crz-331-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600395/mepllu9ywaqi6bakowgf.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600395/mepllu9ywaqi6bakowgf.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600398/ykac2ksqlbjy6b7ggopl.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek CRZ</div>
           <div class="art-card-code">Art. 331</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-fanellat-550/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789016840/t2doxebbgey8haeunofs.webp" alt="Pizhame fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789016840/t2doxebbgey8haeunofs.webp" alt="Pizhame fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789016841/ctixbtf8wr3u1yqewpzn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame fanellat</div>
           <div class="art-card-code">Art. 550</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-fanellat-550-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789018080/l9dwcvtfkptdqwg72zrx.webp" alt="Pizhame fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789018080/l9dwcvtfkptdqwg72zrx.webp" alt="Pizhame fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789018086/tvskl6wie8wv4tro8cun.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame fanellat</div>
           <div class="art-card-code">Art. 550</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-fanellat-550-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789018109/vqfycdiw0e28ba0vghfu.webp" alt="Pizhame fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789018109/vqfycdiw0e28ba0vghfu.webp" alt="Pizhame fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1789018115/zdnfq6pudnvcgqotvltj.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame fanellat</div>
           <div class="art-card-code">Art. 550</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-burrash-push-230-blu/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600550/xuiyqo6mpthisrxojapq.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600550/xuiyqo6mpthisrxojapq.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600551/jxqqg4lffap7tz9nvfiq.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek burrash push</div>
           <div class="art-card-code">Art. 230</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-burrash-push-230-gri-e-erret/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600670/agnyk1ohnsufhttyywjg.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600670/agnyk1ohnsufhttyywjg.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600669/tf8q6xilwen9sevyjww1.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek burrash push</div>
           <div class="art-card-code">Art. 230</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-burrash-push-230-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600724/vl6qx3qnewe0qk3ybuom.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600724/vl6qx3qnewe0qk3ybuom.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600724/cfkzbv7gwf1nwjm0fmtd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek burrash push</div>
           <div class="art-card-code">Art. 230</div>
         </div>
       </a><a class="art-card" href="/artikull/fanella-burrash-push-231-blu/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600751/aaq5fmh6kpnqiyburhoy.webp" alt="Fanella burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600751/aaq5fmh6kpnqiyburhoy.webp" alt="Fanella burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600750/njcn7hpedpmr66txwhtb.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fanella burrash push</div>
           <div class="art-card-code">Art. 231</div>
         </div>
       </a><a class="art-card" href="/artikull/fanella-burrash-push-231-gri-e-erret/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600778/cqs6nqfhxqukqzkbez0f.webp" alt="Fanella burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600778/cqs6nqfhxqukqzkbez0f.webp" alt="Fanella burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600777/h5dm7iunehq4ug3hav0e.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fanella burrash push</div>
           <div class="art-card-code">Art. 231</div>
         </div>
       </a><a class="art-card" href="/artikull/fanella-burrash-push-231-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600814/jisawa7mgad3cnmrhlzu.webp" alt="Fanella burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600814/jisawa7mgad3cnmrhlzu.webp" alt="Fanella burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600813/mcl0rsqzj0ygyift0jjd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fanella burrash push</div>
           <div class="art-card-code">Art. 231</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-fanellat-492/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792574904/j7takwvmvfzgkkse5ubs.webp" alt="Kemisha Fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792574904/j7takwvmvfzgkkse5ubs.webp" alt="Kemisha Fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792574902/prxgtvhwnfdqgcnbqfmd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha Fanellat</div>
           <div class="art-card-code">Art. 492</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-fanellat-492-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792575045/amgpn6299qrkorvwekmw.webp" alt="Kemisha Fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792575045/amgpn6299qrkorvwekmw.webp" alt="Kemisha Fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792575045/e1an6zskjuijtel0lx6p.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha Fanellat</div>
           <div class="art-card-code">Art. 492</div>
         </div>
       </a><a class="art-card" href="/artikull/kemisha-fanellat-492-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792575098/twedec9wm37prdrd0nub.webp" alt="Kemisha Fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792575098/twedec9wm37prdrd0nub.webp" alt="Kemisha Fanellat, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792575097/wrr4yy5y9kcypuyfbxgh.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kemisha Fanellat</div>
           <div class="art-card-code">Art. 492</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-fanellat-550-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600854/ydvate4xecq79cjwuxcp.webp" alt="Pizhame fanellat, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600854/ydvate4xecq79cjwuxcp.webp" alt="Pizhame fanellat, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600853/gvge0ew5gvkn4kcdz5ln.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame fanellat</div>
           <div class="art-card-code">Art. 550</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-fanellat-550-4/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600881/yvyup7c7j2gulyavoaum.webp" alt="Pizhame fanellat, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600881/yvyup7c7j2gulyavoaum.webp" alt="Pizhame fanellat, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600880/jpmsdyu0ufcqmx0p9vbg.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame fanellat</div>
           <div class="art-card-code">Art. 550</div>
         </div>
       </a><a class="art-card" href="/artikull/pizhame-fanellat-550-5/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600899/ag2k1rvmolvfq2tpdwdb.webp" alt="Pizhame fanellat, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600899/ag2k1rvmolvfq2tpdwdb.webp" alt="Pizhame fanellat, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600898/zr0ssihydkmq52vbeqmg.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Pizhame fanellat</div>
           <div class="art-card-code">Art. 550</div>
         </div>
       </a><a class="art-card" href="/artikull/tuta-burrash-551/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661232/bur3cmihf1hin5ujr0mt.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661232/bur3cmihf1hin5ujr0mt.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792660446/ca7wfrn7gbpe09wey1yn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Tuta burrash</div>
           <div class="art-card-code">Art. 551</div>
         </div>
       </a><a class="art-card" href="/artikull/tuta-burrash-551-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661271/w0qmuppudg1uxfjkzzga.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661271/w0qmuppudg1uxfjkzzga.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792660545/wtde5pztvjtqlvzvdano.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Tuta burrash</div>
           <div class="art-card-code">Art. 551</div>
         </div>
       </a><a class="art-card" href="/artikull/tuta-burrash-551-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661295/dcorxzvn5otp2oldbbmu.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661295/dcorxzvn5otp2oldbbmu.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792660584/cidhyrr3ccu7lxsjpfn0.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Tuta burrash</div>
           <div class="art-card-code">Art. 551</div>
         </div>
-      </a></div></div><div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/korse-lazer-160/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716095/ttkb49xhdmvwtmdqtlyi.webp" alt="Korse Lazer, Elastan 100%, për femra, pamje përpara" loading="lazy"></div>
+      </a><a class="art-card" href="/artikull/korse-lazer-160/">
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716095/ttkb49xhdmvwtmdqtlyi.webp" alt="Korse Lazer, Elastan 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716096/addgccjetrel1csyo69t.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Korse Lazer</div>
           <div class="art-card-code">Art. 160</div>
         </div>
       </a><a class="art-card" href="/artikull/korse-me-kembe-161/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716097/wcqxc7mhw9nu0djgszqf.webp" alt="Korse me kembe, Elastan 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716097/wcqxc7mhw9nu0djgszqf.webp" alt="Korse me kembe, Elastan 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716098/yhkki5onswwb97kaj5un.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Korse me kembe</div>
           <div class="art-card-code">Art. 161</div>
         </div>
       </a><a class="art-card" href="/artikull/korse-pa-kembe-162/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716100/hz3yedfluozeqqe5r5ib.webp" alt="Korse pa kembe, Elastan 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716100/hz3yedfluozeqqe5r5ib.webp" alt="Korse pa kembe, Elastan 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716102/othzkeiuk9vxyqq3wub1.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Korse pa kembe</div>
           <div class="art-card-code">Art. 162</div>

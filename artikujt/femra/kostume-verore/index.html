@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,31 +123,31 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/femra/" class="cat-sublink">Të gjitha</a><a href="/artikujt/femra/mbathje/" class="cat-sublink">Mbathje</a><a href="/artikujt/femra/kanatjere/" class="cat-sublink">Kanatjere</a><a href="/artikujt/femra/vere/" class="cat-sublink">Verë</a><a href="/artikujt/femra/kostume-verore/" class="cat-sublink active">Kostume verore</a><a href="/artikujt/femra/korse/" class="cat-sublink">Korse</a><a href="/artikujt/femra/pizhame/" class="cat-sublink">Pizhame</a><a href="/artikujt/femra/kemisha-nate/" class="cat-sublink">Këmisha nate</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/kostume-verore-491/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716035/l1rv4tplkgjchbb553hp.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716035/l1rv4tplkgjchbb553hp.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716036/w9e3cdw0s02ffmdewjzn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716087/nhnhophcetlp9hy5xcmy.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716087/nhnhophcetlp9hy5xcmy.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716089/jfegqo7l6ifbee7cquhi.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716090/yyypfg5bgfpbeffum69s.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716090/yyypfg5bgfpbeffum69s.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716091/smjcs33maxj7aufhem7n.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716091/envaekcbdsm7usb6zyr5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716091/envaekcbdsm7usb6zyr5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716092/d6xzu2fuqbsa1jcrpzrw.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           
         </div>
       </a><a class="art-card" href="/artikull/kostume-verore-491-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716093/gtf4nr9lc1xxlc0aayv5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716093/gtf4nr9lc1xxlc0aayv5.webp" alt="Kostume verore, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716094/gjtp3kchiftqloprgb2d.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kostume verore</div>
           <div class="art-card-code">Art. 491</div>

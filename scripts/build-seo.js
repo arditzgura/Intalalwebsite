@@ -1325,9 +1325,14 @@ function catalogCss() {
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -1371,7 +1376,7 @@ function catalogPageHtml(opts) {
     const cardsHtml = sec.items.map(item => {
       const img = item.img ? `<img src="${esc(item.img)}" alt="${esc(item.alt||item.name)}" loading="lazy">` : '';
       return `<a class="art-card" href="${esc(item.href)}">
-        <div class="art-card-img">${img}</div>
+        <div class="art-card-img${img && item.img2 ? ' has2' : ''}">${img}${img && item.img2 ? `<img class="img2" src="${esc(item.img2)}" alt="" loading="lazy">` : ''}</div>
         <div class="art-card-body">
           <div class="art-card-name">${esc(item.name)}</div>
           ${item.code ? `<div class="art-card-code">Art. ${esc(item.code)}</div>` : ''}
@@ -1569,24 +1574,23 @@ function generateCategoryPages(artEntries) {
       sublinks.push({ href: `/artikujt/${subKey}/${katKey}/`, label: katLabel });
     }
 
-    // Sections: group by kat
-    const sections = [];
-    const orderedKats = [...katKeys, '__none__'].filter(k => bySubKat[subKey] && bySubKat[subKey][k] && bySubKat[subKey][k].entries.length >= 1);
-    for (const katKey of orderedKats) {
-      if (!bySubKat[subKey] || !bySubKat[subKey][katKey]) continue;
-      const { kat, entries: katEntries } = bySubKat[subKey][katKey];
-      const katLabel = kat ? (KAT_LABELS[kat] || (kat.charAt(0).toUpperCase() + kat.slice(1))) : '';
-      sections.push({
-        title: '',
-        items: katEntries.map(e => ({
+    // One grid with every article, ordered by kat (kats too small for a chip included)
+    const allKats = Object.keys(bySubKat[subKey] || {});
+    const orderedKats = [...katKeys, ...allKats.filter(k => !katKeys.includes(k))];
+    const seen = new Set();
+    const sections = [{
+      title: '',
+      items: orderedKats
+        .flatMap(k => bySubKat[subKey][k].entries)
+        .filter(e => !seen.has(e.slug) && seen.add(e.slug))
+        .map(e => ({
           href: `/artikull/${e.slug}/`,
           name: e.art.name || '',
           code: e.art.code || '',
-          img: clImg(photoUrl((e.art.photos || [])[0]), 400),
+          img: clImg(photoUrl((e.art.photos || [])[0]), 400), img2: clImg(photoUrl((e.art.photos || [])[1]), 400),
           alt: artAlt(e.art, 0),
         }))
-      });
-    }
+    }];
 
     const breadcrumb = `<a href="/artikujt/">ARTIKUJT</a><span class="bc-sep">/</span><span>${label.toUpperCase()}</span>`;
     const subLdJson = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Artikujt","item":`${BASE_URL}/artikujt/`},{"@type":"ListItem","position":2,"name":label,"item":canon}]}]});
@@ -1657,7 +1661,7 @@ function generateCategoryPages(artEntries) {
           href: `/artikull/${e.slug}/`,
           name: e.art.name || '',
           code: e.art.code || '',
-          img: clImg(photoUrl((e.art.photos || [])[0]), 400),
+          img: clImg(photoUrl((e.art.photos || [])[0]), 400), img2: clImg(photoUrl((e.art.photos || [])[1]), 400),
           alt: artAlt(e.art, 0),
         }))}],
       });
@@ -1711,7 +1715,7 @@ function generateCategoryPages(artEntries) {
               href: `/artikull/${e.slug}/`,
               name: e.art.name || '',
               code: e.art.code || '',
-              img: clImg(photoUrl((e.art.photos || [])[0]), 400),
+              img: clImg(photoUrl((e.art.photos || [])[0]), 400), img2: clImg(photoUrl((e.art.photos || [])[1]), 400),
               alt: artAlt(e.art, 0),
             }))}],
           });
@@ -1764,7 +1768,7 @@ function generateArtikujtPage(artEntries) {
         href: `/artikull/${e.slug}/`,
         name: e.art.name || '',
         code: e.art.code || '',
-        img: clImg(photoUrl((e.art.photos || [])[0]), 400),
+        img: clImg(photoUrl((e.art.photos || [])[0]), 400), img2: clImg(photoUrl((e.art.photos || [])[1]), 400),
         alt: artAlt(e.art, 0),
       }))
     });

@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,127 +123,127 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/meshkuj/" class="cat-sublink">Të gjitha</a><a href="/artikujt/meshkuj/bluze/" class="cat-sublink">Bluza</a><a href="/artikujt/meshkuj/kanatjere/" class="cat-sublink">Kanatjere</a><a href="/artikujt/meshkuj/fanella/" class="cat-sublink">Fanella</a><a href="/artikujt/meshkuj/mbathje/" class="cat-sublink active">Mbathje</a><a href="/artikujt/meshkuj/dimer/" class="cat-sublink">Dimër</a><a href="/artikujt/meshkuj/pizhame/" class="cat-sublink">Pizhame</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/mbathje-nothingman-150/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599804/uyrnq5l70okbcpahxxoa.webp" alt="Mbathje Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599804/uyrnq5l70okbcpahxxoa.webp" alt="Mbathje Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599805/jvzqtvfywnmiicdeiziv.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Nothingman</div>
           <div class="art-card-code">Art. 150</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-nothingman-150-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599823/kj6zzv3srqvwb8xrvllz.webp" alt="Mbathje Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599823/kj6zzv3srqvwb8xrvllz.webp" alt="Mbathje Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599824/n5kgtwpjv5bl5jfvy8yn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Nothingman</div>
           <div class="art-card-code">Art. 150</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-nothingman-150-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599838/ku4o6fce86w3ds4qflnk.webp" alt="Mbathje Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599838/ku4o6fce86w3ds4qflnk.webp" alt="Mbathje Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599839/hjwye11wkm9ktvbol4tr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Nothingman</div>
           <div class="art-card-code">Art. 150</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-shorts-151/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599868/ieqq2vgfhja6fquo0aoh.webp" alt="Mbathje Shorts, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599868/ieqq2vgfhja6fquo0aoh.webp" alt="Mbathje Shorts, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599869/lj2pz2ms3iwgvrnodymr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Shorts</div>
           <div class="art-card-code">Art. 151</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-shorts-151-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599883/uz79dfm8jc7abffwhf5z.webp" alt="Mbathje Shorts, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599883/uz79dfm8jc7abffwhf5z.webp" alt="Mbathje Shorts, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599883/t0mp3p32aogb8gkgyffc.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Shorts</div>
           <div class="art-card-code">Art. 151</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-shorts-151-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599898/ew3v8l6plbsreanbqe4w.webp" alt="Mbathje Shorts, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599898/ew3v8l6plbsreanbqe4w.webp" alt="Mbathje Shorts, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599899/pqtyvyrejnss6hppcbug.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Shorts</div>
           <div class="art-card-code">Art. 151</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-uomo-220-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599922/jynzqjhf6h2ybjirnott.webp" alt="Bokse UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599922/jynzqjhf6h2ybjirnott.webp" alt="Bokse UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599923/cvebrhophtom6l6p6z0b.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse UOMO</div>
           <div class="art-card-code">Art. 220</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-uomo-220-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599959/xyqkzivqnoa2ywfh23ab.webp" alt="Bokse UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599959/xyqkzivqnoa2ywfh23ab.webp" alt="Bokse UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599962/b1gnp4tgttabosx0h8jf.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse UOMO</div>
           <div class="art-card-code">Art. 220</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-uomo-220-blu/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599976/pqeiyd49wiubft0lgt7h.webp" alt="Bokse UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599976/pqeiyd49wiubft0lgt7h.webp" alt="Bokse UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599976/pp7vsuwpa68c7ioymtod.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse UOMO</div>
           <div class="art-card-code">Art. 220</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-uomo-221-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599995/j0s1tkms1f2lnqqg8cym.webp" alt="Mbathje UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599995/j0s1tkms1f2lnqqg8cym.webp" alt="Mbathje UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599996/s4ayphd7ibxjbuiw0p7c.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje UOMO</div>
           <div class="art-card-code">Art. 221</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-uomo-221-blu/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600013/q01j84ehpjja1yeupxyj.webp" alt="Mbathje UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600013/q01j84ehpjja1yeupxyj.webp" alt="Mbathje UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600013/xq3vtoljtr0cyeybotka.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje UOMO</div>
           <div class="art-card-code">Art. 221</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-uomo-221-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600026/av7ysoxdlbinpj4whf06.webp" alt="Mbathje UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600026/av7ysoxdlbinpj4whf06.webp" alt="Mbathje UOMO, Pambuk 95%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600027/qmpqscnsbisi0ewyof4a.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje UOMO</div>
           <div class="art-card-code">Art. 221</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-crz-331-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600378/hzktobnbqu9m39e1grhy.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600378/hzktobnbqu9m39e1grhy.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600378/wkwkpsyr1xei2m5eapnu.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek CRZ</div>
           <div class="art-card-code">Art. 331</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-crz-331-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600395/mepllu9ywaqi6bakowgf.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600395/mepllu9ywaqi6bakowgf.webp" alt="Benevrek CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600398/ykac2ksqlbjy6b7ggopl.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek CRZ</div>
           <div class="art-card-code">Art. 331</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-burrash-6copshe-075/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600427/ydglyrb9jubro29gr8zj.webp" alt="Mbathje burrash 6copshe, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600427/ydglyrb9jubro29gr8zj.webp" alt="Mbathje burrash 6copshe, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600427/hokj5xezqdbc3jaheabh.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje burrash 6copshe</div>
           <div class="art-card-code">Art. 075</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-try-me-222-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600459/fzzziv47qa0t2cikqpve.webp" alt="Bokse TRY ME, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600459/fzzziv47qa0t2cikqpve.webp" alt="Bokse TRY ME, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600460/hvvumn1bkyyjyxpk62gp.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse TRY ME</div>
           <div class="art-card-code">Art. 222</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-try-me-222-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600473/ba40xvr0nlqjghkewy2l.webp" alt="Bokse TRY ME, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600473/ba40xvr0nlqjghkewy2l.webp" alt="Bokse TRY ME, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600478/cuv1m7tkelejkzscxgbm.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse TRY ME</div>
           <div class="art-card-code">Art. 222</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-try-me-222-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600490/d88r3gnxsfpem4goxuil.webp" alt="Bokse TRY ME, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600490/d88r3gnxsfpem4goxuil.webp" alt="Bokse TRY ME, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600493/nu93l2pacsk5jptouqzx.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse TRY ME</div>
           <div class="art-card-code">Art. 222</div>
         </div>
       </a><a class="art-card" href="/artikull/tuta-burrash-551/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661232/bur3cmihf1hin5ujr0mt.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661232/bur3cmihf1hin5ujr0mt.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792660446/ca7wfrn7gbpe09wey1yn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Tuta burrash</div>
           <div class="art-card-code">Art. 551</div>
         </div>
       </a><a class="art-card" href="/artikull/tuta-burrash-551-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661271/w0qmuppudg1uxfjkzzga.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661271/w0qmuppudg1uxfjkzzga.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792660545/wtde5pztvjtqlvzvdano.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Tuta burrash</div>
           <div class="art-card-code">Art. 551</div>
         </div>
       </a><a class="art-card" href="/artikull/tuta-burrash-551-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661295/dcorxzvn5otp2oldbbmu.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792661295/dcorxzvn5otp2oldbbmu.webp" alt="Tuta burrash, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1792660584/cidhyrr3ccu7lxsjpfn0.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Tuta burrash</div>
           <div class="art-card-code">Art. 551</div>

@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,37 +123,37 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/femije/" class="cat-sublink">Të gjitha</a><a href="/artikujt/femije/kanatjere/" class="cat-sublink">Kanatjere</a><a href="/artikujt/femije/mbathje/" class="cat-sublink active">Mbathje</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/bokse-femijesh-105/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716055/ixqgsdpczd52p2svqxnw.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716055/ixqgsdpczd52p2svqxnw.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716056/byjhvqkjktfximn8wfxd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse femijesh</div>
           <div class="art-card-code">Art. 105</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-vajzash-104/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716062/ohxozbpsn95cryypzgib.webp" alt="Bokse vajzash, Pambuk 95%%, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716062/ohxozbpsn95cryypzgib.webp" alt="Bokse vajzash, Pambuk 95%%, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716063/lknugu1o72bolobzqaqr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse vajzash</div>
           <div class="art-card-code">Art. 104</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-femijesh-101/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716065/dzpskebogdrid0jatf2j.webp" alt="Mbathje femijesh, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716065/dzpskebogdrid0jatf2j.webp" alt="Mbathje femijesh, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716066/une5nfeiy79kyj3y3tyw.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje femijesh</div>
           <div class="art-card-code">Art. 101</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-femijesh-105-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716069/lwh83lj6ydiefjiqsoiw.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716069/lwh83lj6ydiefjiqsoiw.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716071/tpn5zwrkl5gkqjo3mdsd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse femijesh</div>
           <div class="art-card-code">Art. 105</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-femijesh-105-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716076/am0ew42j6ay1nczzfcaa.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716076/am0ew42j6ay1nczzfcaa.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716077/x56xn2e92n52bjvge53n.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse femijesh</div>
           <div class="art-card-code">Art. 105</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-femijesh-105-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716082/ft4308n08k3gqmaqzyja.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716082/ft4308n08k3gqmaqzyja.webp" alt="Bokse femijesh, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716083/jeam5i6n5zssj1nnkmgi.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse femijesh</div>
           <div class="art-card-code">Art. 105</div>

@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,13 +123,13 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/femije/" class="cat-sublink">Të gjitha</a><a href="/artikujt/femije/kanatjere/" class="cat-sublink active">Kanatjere</a><a href="/artikujt/femije/mbathje/" class="cat-sublink">Mbathje</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/kanatjere-femijesh-djemsh-110/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716000/bbpqd0vlwakeptw3ds1t.png" alt="Kanatjere femijesh djemsh, Pambuk 100%%, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716000/bbpqd0vlwakeptw3ds1t.png" alt="Kanatjere femijesh djemsh, Pambuk 100%%, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716000/zzuitv8dli825nn7rux5.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kanatjere femijesh djemsh</div>
           <div class="art-card-code">Art. 110</div>
         </div>
       </a><a class="art-card" href="/artikull/kanatjere-femijesh-vajzash-110/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716048/trbxelfezouhym1tcmxp.webp" alt="Kanatjere femijesh vajzash, Pambuk 100%%, për fëmijë, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716048/trbxelfezouhym1tcmxp.webp" alt="Kanatjere femijesh vajzash, Pambuk 100%%, për fëmijë, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784716048/qdfe9xz3doad8hfjui0b.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Kanatjere femijesh vajzash</div>
           <div class="art-card-code">Art. 110</div>

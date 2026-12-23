@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,133 +123,133 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/femra/" class="cat-sublink">Të gjitha</a><a href="/artikujt/femra/mbathje/" class="cat-sublink active">Mbathje</a><a href="/artikujt/femra/kanatjere/" class="cat-sublink">Kanatjere</a><a href="/artikujt/femra/vere/" class="cat-sublink">Verë</a><a href="/artikujt/femra/kostume-verore/" class="cat-sublink">Kostume verore</a><a href="/artikujt/femra/korse/" class="cat-sublink">Korse</a><a href="/artikujt/femra/pizhame/" class="cat-sublink">Pizhame</a><a href="/artikujt/femra/kemisha-nate/" class="cat-sublink">Këmisha nate</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/mbathje-stela-131-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601013/ki2scstfhywzecykcyds.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601013/ki2scstfhywzecykcyds.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601013/n8necok5ftdspg343lok.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 131</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-131-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601029/k4o5mur1ahe3v2i8y3hw.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601029/k4o5mur1ahe3v2i8y3hw.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601030/yb5uaynatrg9uiuwkndi.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 131</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-131-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601050/etwbaydzxzdfv7fgorjo.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601050/etwbaydzxzdfv7fgorjo.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601050/rrk4r9zd3ezdynjmxrd4.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 131</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-132/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601111/l0eqcwu5kbs1z0yiowrv.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601111/l0eqcwu5kbs1z0yiowrv.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601112/ramfaf0kyzqrtjcirjzi.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 132</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-132-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601130/tnxcsnfg8dkcqd77ybyd.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601130/tnxcsnfg8dkcqd77ybyd.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601130/uwwyelsrwteiwhjgsjur.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 132</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-133-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601152/ildwzj9cv8wbknaaas1g.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601152/ildwzj9cv8wbknaaas1g.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601150/evldgkltchu3vpbq7abm.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 133</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-133-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601173/ll4jdb4njssuyfnkzeyn.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601173/ll4jdb4njssuyfnkzeyn.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601172/u9lpravwlv5w8pea5yv0.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 133</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-133-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601191/sdejwfbchegezc1swhzi.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601191/sdejwfbchegezc1swhzi.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601189/j7bge9v71cfifgp0d9z2.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 133</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-130/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601899/ycjbtdewvnjgfa2ttsgi.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601899/ycjbtdewvnjgfa2ttsgi.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601898/ubqnth6nbzgbxc8sdotu.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 130</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-130-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601924/nptdsl5qr621igf8vxsc.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601924/nptdsl5qr621igf8vxsc.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601923/rek7ebufk4rno6lf65sk.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 130</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-130-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601943/zkxbuv9yfrmu3cvswjvw.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601943/zkxbuv9yfrmu3cvswjvw.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601942/wde4vzkhujlpk9ckaoij.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 130</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-134/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601969/a8jciio35mrbjs6wt4ex.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601969/a8jciio35mrbjs6wt4ex.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601969/kzxcrwwfefy8csuvwlmr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 134</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-134-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601988/d82n4po8xii2cjgzyjmh.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601988/d82n4po8xii2cjgzyjmh.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795601989/djmpxhygpjv9px2ahvyq.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 134</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-134-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602008/p3kw3smotrzbqd6h4qsu.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602008/p3kw3smotrzbqd6h4qsu.webp" alt="Mbathje Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602009/m7n68rddooaa98kypmau.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela</div>
           <div class="art-card-code">Art. 134</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-tegel-135-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602048/mxlsdyereqzhjjzsp8rx.webp" alt="Mbathje Stela tegel, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602048/mxlsdyereqzhjjzsp8rx.webp" alt="Mbathje Stela tegel, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602048/sf61rq0ziehrq9pdcbrn.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela tegel</div>
           <div class="art-card-code">Art. 135</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-tegel-135-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602068/d0reaw5lv6la23dwox1x.webp" alt="Mbathje Stela tegel, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602068/d0reaw5lv6la23dwox1x.webp" alt="Mbathje Stela tegel, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602067/yxu4oz0gldf0wnvjwyyv.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela tegel</div>
           <div class="art-card-code">Art. 135</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-stela-tegel-135-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602085/kea8bqaicejq6jcqsmnu.webp" alt="Mbathje Stela tegel, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602085/kea8bqaicejq6jcqsmnu.webp" alt="Mbathje Stela tegel, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602086/vrralv49fz8j5cfqi304.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje Stela tegel</div>
           <div class="art-card-code">Art. 135</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-stela-136/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602609/ad7ybvmpsdncbq9cvlpd.webp" alt="Bokse Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602609/ad7ybvmpsdncbq9cvlpd.webp" alt="Bokse Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602609/ebo7gvmjobtbay9pes4c.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse Stela</div>
           <div class="art-card-code">Art. 136</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-stela-136-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602629/btbaqivlegoelp5mqxlb.webp" alt="Bokse Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602629/btbaqivlegoelp5mqxlb.webp" alt="Bokse Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602629/lezm933wgehhggn3tgyo.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse Stela</div>
           <div class="art-card-code">Art. 136</div>
         </div>
       </a><a class="art-card" href="/artikull/bokse-stela-136-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602648/cwgiuhv7qaz6akzkfmlc.webp" alt="Bokse Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602648/cwgiuhv7qaz6akzkfmlc.webp" alt="Bokse Stela, Filo di Scozia 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602648/rajgvq3qxginciwlavwr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bokse Stela</div>
           <div class="art-card-code">Art. 136</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-crz-101/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602673/nrlfqwxwabuquwqyqfkq.webp" alt="Mbathje CRZ, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602673/nrlfqwxwabuquwqyqfkq.webp" alt="Mbathje CRZ, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602672/biqenocobt2mzlwl03dp.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje CRZ</div>
           <div class="art-card-code">Art. 101</div>
         </div>
       </a><a class="art-card" href="/artikull/mbathje-crz-101-bezhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602692/f9zz44uustddahzzjcqm.webp" alt="Mbathje CRZ, Pambuk 100%, për femra, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602692/f9zz44uustddahzzjcqm.webp" alt="Mbathje CRZ, Pambuk 100%, për femra, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795602691/ehtzuahd0b30hzippdox.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Mbathje CRZ</div>
           <div class="art-card-code">Art. 101</div>

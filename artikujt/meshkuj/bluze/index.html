@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,49 +123,49 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/meshkuj/" class="cat-sublink">Të gjitha</a><a href="/artikujt/meshkuj/bluze/" class="cat-sublink active">Bluza</a><a href="/artikujt/meshkuj/kanatjere/" class="cat-sublink">Kanatjere</a><a href="/artikujt/meshkuj/fanella/" class="cat-sublink">Fanella</a><a href="/artikujt/meshkuj/mbathje/" class="cat-sublink">Mbathje</a><a href="/artikujt/meshkuj/dimer/" class="cat-sublink">Dimër</a><a href="/artikujt/meshkuj/pizhame/" class="cat-sublink">Pizhame</a></div>
       
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/bluze-crz-320-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599422/ol7rf9kuzghp82oabdak.webp" alt="Bluze CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599422/ol7rf9kuzghp82oabdak.webp" alt="Bluze CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599435/o67fhny3iq2iuank7jx5.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze CRZ</div>
           <div class="art-card-code">Art. 320</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-crz-320-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599451/ppf3jado4rlxz0uoogax.webp" alt="Bluze CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599451/ppf3jado4rlxz0uoogax.webp" alt="Bluze CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599458/avrrw7qg1sexlfq6pyrz.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze CRZ</div>
           <div class="art-card-code">Art. 320</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-crz-320-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599487/dkwpxtttkk8nqgyuncki.webp" alt="Bluze CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599487/dkwpxtttkk8nqgyuncki.webp" alt="Bluze CRZ, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795599493/nqa19osvxpjysmi6v89o.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze CRZ</div>
           <div class="art-card-code">Art. 320</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-lacombo-152-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600051/ycptupaaqflgadmhjepm.webp" alt="Bluze Lacombo, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600051/ycptupaaqflgadmhjepm.webp" alt="Bluze Lacombo, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600052/iebbt6z9fzxqu9ujgcid.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze Lacombo</div>
           <div class="art-card-code">Art. 152</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-lacombo-152-gri/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600064/htjpb98lswbqkbwgev4v.webp" alt="Bluze Lacombo, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600064/htjpb98lswbqkbwgev4v.webp" alt="Bluze Lacombo, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600064/kymrkinyaall8uip4vjk.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze Lacombo</div>
           <div class="art-card-code">Art. 152</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-lacombo-152-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600079/iokivztvt1yakoutesuz.webp" alt="Bluze Lacombo, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600079/iokivztvt1yakoutesuz.webp" alt="Bluze Lacombo, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600080/t1ifuka0iidrtdejt6am.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze Lacombo</div>
           <div class="art-card-code">Art. 152</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-nothingman-321-e-bardhe/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600251/mkf6aiobkrqah4rw213n.webp" alt="Bluze Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600251/mkf6aiobkrqah4rw213n.webp" alt="Bluze Nothingman, Filo di Scozia 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600252/tanugv6hmhlpr9cktkmm.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze Nothingman</div>
           <div class="art-card-code">Art. 321</div>
         </div>
       </a><a class="art-card" href="/artikull/bluze-nothingman-321-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600271/f4qobldzozrzffcpyuzv.webp" alt="Bluze Nothingman, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600271/f4qobldzozrzffcpyuzv.webp" alt="Bluze Nothingman, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600271/e7dgf9zvymi7wf9ph81q.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Bluze Nothingman</div>
           <div class="art-card-code">Art. 321</div>

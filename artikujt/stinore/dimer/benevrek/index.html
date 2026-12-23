@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,19 +123,19 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/stinore/" class="cat-sublink">Të gjitha</a><a href="/artikujt/stinore/vere/" class="cat-sublink">Verë</a><a href="/artikujt/stinore/dimer/" class="cat-sublink active">Dimër</a></div>
       <div class="cat-sublinks cat-sublinks-type mob-chips"><a href="/artikujt/stinore/dimer/" class="cat-sublink">Të gjitha</a><a href="/artikujt/stinore/dimer/mbathje/" class="cat-sublink">Mbathje</a><a href="/artikujt/stinore/dimer/pizhame/" class="cat-sublink">Pizhame</a><a href="/artikujt/stinore/dimer/benevrek/" class="cat-sublink active">Benevrek</a><a href="/artikujt/stinore/dimer/fanella/" class="cat-sublink">Fanella</a><a href="/artikujt/stinore/dimer/kemisha-nate/" class="cat-sublink">Këmisha nate</a></div>
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/benevrek-burrash-push-230-blu/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600550/xuiyqo6mpthisrxojapq.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600550/xuiyqo6mpthisrxojapq.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600551/jxqqg4lffap7tz9nvfiq.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek burrash push</div>
           <div class="art-card-code">Art. 230</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-burrash-push-230-gri-e-erret/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600670/agnyk1ohnsufhttyywjg.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600670/agnyk1ohnsufhttyywjg.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600669/tf8q6xilwen9sevyjww1.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek burrash push</div>
           <div class="art-card-code">Art. 230</div>
         </div>
       </a><a class="art-card" href="/artikull/benevrek-burrash-push-230-e-zeze/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600724/vl6qx3qnewe0qk3ybuom.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600724/vl6qx3qnewe0qk3ybuom.webp" alt="Benevrek burrash push, Pambuk 100%, për meshkuj, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1795600724/cfkzbv7gwf1nwjm0fmtd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Benevrek burrash push</div>
           <div class="art-card-code">Art. 230</div>

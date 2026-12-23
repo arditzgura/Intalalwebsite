@@ -35,9 +35,14 @@
     @media(max-width:1000px){.art-grid{grid-template-columns:repeat(3,1fr);}}
     @media(max-width:680px){.art-grid{grid-template-columns:repeat(2,1fr);gap:16px 10px;}}
     .art-card{text-decoration:none;color:inherit;display:block;}
-    .art-card-img{aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
+    .art-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f0f0f0;}
     .art-card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
     .art-card:hover .art-card-img img{transform:scale(1.04);}
+    .art-card-img .img2{position:absolute;inset:0;opacity:0;transition:opacity .6s ease,transform .4s;}
+    @media(hover:hover){
+      .art-card:hover .art-card-img.has2 img{transform:none;}
+      .art-card:hover .art-card-img.has2 .img2{opacity:1;}
+    }
     .art-card-body{padding:10px 0 0;}
     .art-card-name{font-size:12px;font-weight:600;line-height:1.4;color:#0a0a0a;}
     .art-card-code{font-size:10px;color:#999;margin-top:3px;}
@@ -118,67 +123,67 @@
       <div class="cat-sublinks mob-chips"><a href="/artikujt/stinore/" class="cat-sublink">Të gjitha</a><a href="/artikujt/stinore/vere/" class="cat-sublink active">Verë</a><a href="/artikujt/stinore/dimer/" class="cat-sublink">Dimër</a></div>
       <div class="cat-sublinks cat-sublinks-type mob-chips"><a href="/artikujt/stinore/vere/" class="cat-sublink">Të gjitha</a><a href="/artikujt/stinore/vere/fustane/" class="cat-sublink active">Fustane</a><a href="/artikujt/stinore/vere/pizhame/" class="cat-sublink">Pizhame</a><a href="/artikujt/stinore/vere/kemisha-nate/" class="cat-sublink">Këmisha nate</a><a href="/artikujt/stinore/vere/kostume-verore/" class="cat-sublink">Kostume verore</a></div>
       <div class="cat-section"><div class="art-grid"><a class="art-card" href="/artikull/fustane-500/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715928/mwcgbheqq0yqylv7mjib.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715928/mwcgbheqq0yqylv7mjib.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715929/zxnb3k4iyixpzxqdwxgv.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-1/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715930/mqaomoxw1lapo9gqruea.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715930/mqaomoxw1lapo9gqruea.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715931/q1pqveloaf4wyogsgwov.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-2/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715931/g8ivdasjhorolzbvdugi.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715931/g8ivdasjhorolzbvdugi.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715933/ke53adw0sch0ueypi9y8.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-3/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715933/az2gv8afwvbhbuq3dbdw.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715933/az2gv8afwvbhbuq3dbdw.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715935/n3onbtgqzfx2c9fnjnbh.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-4/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715935/wynw2vpigpq7dvfh1qkf.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715935/wynw2vpigpq7dvfh1qkf.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715936/rhxnxoxostszirropxyj.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-5/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715951/abaz3jtsxt5shelunxy8.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715951/abaz3jtsxt5shelunxy8.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715952/hgggpwxldaipsipxmigd.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-6/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715953/qvpezaqwfga99st0pym1.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715953/qvpezaqwfga99st0pym1.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715953/pfjxshckm04ewxemdlov.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-7/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715954/inolpgusts4dx74stnth.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715954/inolpgusts4dx74stnth.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715955/dr06ivytqxidy56cg4z4.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-8/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715956/oaz96zyndbfmtjh0gyw6.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715956/oaz96zyndbfmtjh0gyw6.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715957/r9f6dzeoqkcknwmi6sbb.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-9/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715957/b50vagvjueemapgsszih.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715957/b50vagvjueemapgsszih.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715958/xouzh9ia0pixzrobyigr.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
         </div>
       </a><a class="art-card" href="/artikull/fustane-500-10/">
-        <div class="art-card-img"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715959/g4hjsh5nm50depwxwepa.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"></div>
+        <div class="art-card-img has2"><img src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715959/g4hjsh5nm50depwxwepa.webp" alt="Fustane, Pambuk 90%, pamje përpara" loading="lazy"><img class="img2" src="https://res.cloudinary.com/djfrquwex/image/upload/f_auto,q_auto,w_400/v1784715960/rqzlhobuosps6xcfnpx2.webp" alt="" loading="lazy"></div>
         <div class="art-card-body">
           <div class="art-card-name">Fustane</div>
           <div class="art-card-code">Art. 500</div>
