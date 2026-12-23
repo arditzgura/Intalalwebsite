@@ -176,7 +176,7 @@ function renderList(){
     return true;
   }).map(z => {
     const total    = zeriTotal(z.id);
-    const nrBlerje = DB.blerjet.filter(b=>(b.items||[]).some(it=>it.zeri_id===z.id)).length;
+    const nrBlerje = periodBlerjet().filter(b=>(b.items||[]).some(it=>it.zeri_id===z.id)).length;
     return {...z, _total:total, _nr:nrBlerje};
   });
   if(sortCol==='emri')  list.sort((a,b)=>sortDir==='asc'?a.emri.localeCompare(b.emri):b.emri.localeCompare(a.emri));

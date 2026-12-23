@@ -167,7 +167,7 @@ function renderList(){
     const total    = furnitorTotal(f.id);
     const paguar   = furnitorPaguar(f.id);
     const papaguar = total - paguar;
-    const nrBlerje = DB.blerjet.filter(b => b.furnitori_id === f.id).length;
+    const nrBlerje = periodBlerjet().filter(b => b.furnitori_id === f.id).length;
     return {...f, _total:total, _paguar:paguar, _papaguar:papaguar, _nr:nrBlerje};
   });
   if(sortCol==='emri')     list.sort((a,b)=>sortDir==='asc'?a.emri.localeCompare(b.emri):b.emri.localeCompare(a.emri));
@@ -249,7 +249,7 @@ function openView(fid){
   const f = DB.furnitoret.find(x => x.id === fid); if(!f) return;
   viewId = fid;
 
-  const blerjet = DB.blerjet
+  const blerjet = periodBlerjet()
     .filter(b => b.furnitori_id === fid)
     .sort((a,b) => new Date(b.data) - new Date(a.data));
 

@@ -531,3 +531,8 @@ a.nav-group-lbl.active{color:#fff}
 /* amounts align right */
 tbody td.td-amt{text-align:right;white-space:nowrap}
 thead th.th-amt{text-align:right}
+.tf-seg{display:inline-flex;background:var(--white);border:0.5px solid var(--border);border-radius:7px;overflow:hidden}
+.tf-seg button{border:0;background:none;padding:9px 16px;font-family:'Switzer',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tf-seg button+button{border-left:0.5px solid var(--border)}
+.tf-seg button.active{background:var(--text);color:#fff}
+.tf-seg+.dp-wrap .dp-trigger span{text-transform:uppercase;font-weight:700}

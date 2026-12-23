@@ -258,15 +258,69 @@ document.addEventListener('click',e=>{
 
 /* Furnitor total spent */
 function furnitorTotal(fid){
-  return DB.blerjet.filter(b=>b.furnitori_id===fid).reduce((s,b)=>s+(b.totali||0),0);
+  return periodBlerjet().filter(b=>b.furnitori_id===fid).reduce((s,b)=>s+(b.totali||0),0);
 }
 function furnitorPaguar(fid){
-  return DB.blerjet.filter(b=>b.furnitori_id===fid&&b.statusi==='paguar').reduce((s,b)=>s+(b.totali||0),0);
+  return periodBlerjet().filter(b=>b.furnitori_id===fid&&b.statusi==='paguar').reduce((s,b)=>s+(b.totali||0),0);
 }
 
 /* Zëri total used */
 function zeriTotal(zid){
   let s=0;
-  DB.blerjet.forEach(b=>(b.items||[]).forEach(it=>{ if(it.zeri_id===zid) s+=it.totali||0; }));
+  periodBlerjet().forEach(b=>(b.items||[]).forEach(it=>{ if(it.zeri_id===zid) s+=it.totali||0; }));
   return s;
 }
+
+/* ── Time filter: Muaj | Vit | Gjithë + period picker (all list pages) ── */
+function periodBlerjet(){ return DB.blerjet.filter(b=>DP.matches(b.data)); }
+
+const TimeFilter = {
+  seg(){ const s=DP.selected; return !s?'all' : s.type==='date'?null : s.type; },
+  set(seg){
+    const s=DP.selected, y=s?s.y:new Date().getFullYear(), m=(s&&s.m!==undefined)?s.m:new Date().getMonth();
+    DP.year=y; DP.month=m;
+    if(seg==='all'){ DP.clear(); }
+    else if(seg==='month'){ DP.selected={type:'month',y,m}; DP.mode='month'; DP._update(); }
+    else { DP.selected={type:'year',y}; DP.mode='year'; DP._update(); }
+  },
+  sync(){
+    const seg=this.seg();
+    document.querySelectorAll('.tf-seg button').forEach(b=>b.classList.toggle('active',b.dataset.seg===seg));
+  },
+  mount(){
+    if(typeof renderList!=='function') return;
+    let wrap=document.getElementById('dp-wrap');
+    if(!wrap){
+      const before=document.querySelector('.view-toggle');
+      if(!before) return;
+      wrap=document.createElement('div'); wrap.className='dp-wrap'; wrap.id='dp-wrap';
+      wrap.innerHTML=`<button class="dp-trigger" id="dp-trigger" onclick="DP.toggle()"><i class="ri-calendar-line"></i><span id="dp-label">Të gjithë datat</span></button>
+        <div class="dp-popup" id="dp-popup">
+          <div class="dp-nav"><button class="dp-nav-btn" onclick="DP.nav(-1)">&#9664;</button><button class="dp-title" id="dp-title" onclick="DP.toggleMode()">—</button><button class="dp-nav-btn" onclick="DP.nav(1)">&#9654;</button></div>
+          <div id="dp-body"></div>
+          <div class="dp-footer"><button class="dp-clear" onclick="DP.clear()">Pastro</button><button class="dp-today" onclick="DP.today()">Sot</button></div>
+        </div>`;
+      before.parentNode.insertBefore(wrap,before);
+      DP.onchange=renderList;
+    }
+    const seg=document.createElement('div'); seg.className='tf-seg';
+    seg.innerHTML=[['month','Muaj'],['year','Vit'],['all','Gjithë']]
+      .map(([k,l])=>`<button type="button" data-seg="${k}" onclick="TimeFilter.set('${k}')">${l}</button>`).join('');
+    wrap.parentNode.insertBefore(seg,wrap);
+    const update=DP._update, clear=DP.clear, toggle=DP.toggle;
+    DP._update=function(){
+      const want=TimeFilter.seg();
+      update.call(this); TimeFilter.sync();
+      if((want==='month'&&this.mode==='day')||(want==='year'&&this.mode==='month')) this.close();
+    };
+    DP.clear=function(){ clear.call(this); TimeFilter.sync(); };
+    DP.toggle=function(){
+      const s=TimeFilter.seg();
+      if(s==='month') this.mode='month'; else if(s==='year') this.mode='year';
+      toggle.call(this);
+    };
+    this.sync();
+  }
+};
+/* Paneli has its own period filter */
+document.addEventListener('DOMContentLoaded',()=>{ if(!document.getElementById('pt-all')) TimeFilter.mount(); });
