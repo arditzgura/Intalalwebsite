@@ -397,3 +397,26 @@ let _refreshTimer;
 function scheduleRefresh(){ clearTimeout(_refreshTimer); _refreshTimer=setTimeout(refreshViews,50); }
 window.addEventListener('storage',e=>{ if(e.key===null||e.key.startsWith('pash_')) scheduleRefresh(); });
 window.addEventListener('pageshow',e=>{ if(e.persisted) scheduleRefresh(); });
+
+/* ── Suggestions from the keyboard: ↑/↓ to move, Enter to pick, Esc to close ── */
+document.addEventListener('keydown',e=>{
+  if(!['ArrowDown','ArrowUp','Enter','Escape'].includes(e.key)||e.ctrlKey||e.metaKey||e.isComposing) return;
+  const dd=e.target.closest&&e.target.closest('.ac-wrap')?.querySelector('.ac-dd.open');
+  if(!dd) return;
+  const opts=[...dd.querySelectorAll('.ac-opt')];
+  if(!opts.length) return;
+  let i=opts.findIndex(o=>o.classList.contains('focused'));
+  if(e.key==='Enter'){
+    if(i<0) return;
+    opts[i].dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true}));
+    dd.classList.remove('open');
+  } else if(e.key==='Escape'){
+    dd.classList.remove('open');   /* close only the list, not the whole popup */
+  } else {
+    const step=e.key==='ArrowDown'?1:-1;
+    i = i<0 ? (step>0?0:opts.length-1) : (i+step+opts.length)%opts.length;
+    opts.forEach((o,n)=>o.classList.toggle('focused',n===i));
+    opts[i].scrollIntoView({block:'nearest'});
+  }
+  e.preventDefault(); e.stopPropagation();
+},true);
